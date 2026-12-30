@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="d85dfd1f30db">
+<meta name="wyw-build" content="b0017bd9809d">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5090,8 +5090,8 @@ function syncSectionHTML(){
  +'凡是填寫圖片網址的地方旁邊都有「上傳圖片」按鈕：已連接權杖時圖片上傳到同倉庫 images 資料夾、網站資料只記圖片網址；還沒連接時圖片直接存進網站資料。也可以繼續貼外部圖片網址。上傳的字體存同倉庫 fonts 資料夾。換裝置時在新裝置貼上同一權杖連接，就能載入同一份資料。'
  +'注意：倉庫公開時 data.json 與 images 裡的內容別人也看得到。</p>'
  +'<p class="wyw-note">上傳的字體檔會同步到倉庫的 fonts 資料夾，字體清單也一起同步，'
- +'兩台裝置開啟 A 都能選用同一份字體；選用時這台裝置還沒有字體檔會自動下載並存在這台裝置，'
- +'之後直接使用。刪除字體也會同步刪除。字體不進 B 公開資料，B 的字體仍只存該裝置。</p>'
+ +'兩台裝置開啟網站都能選用同一份字體；選用時這台裝置還沒有字體檔會自動下載並存在這台裝置，'
+ +'之後直接使用。刪除字體也會同步刪除。</p>'
  +'<p class="wyw-note">更新網站程式不會刪除資料，資料存在倉庫與這台裝置。</p>';
 }
 function wireSyncSection(){
@@ -6463,7 +6463,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='d85dfd1f30db';
+var BUILD_STAMP='b0017bd9809d';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -9322,7 +9322,7 @@ v.innerHTML=header('PREFERENCES / SETTINGS','偏好設定','調整專屬於你�
 
 </div></section>
 <section class="card setting-section-v4" id="settings-system"><div class="setting-head-v4"><div><h2>系統資訊</h2><p class="muted">網站版本與相關資訊。</p></div><span class="setting-number-v4">08 / ABOUT</span></div>
-<div class="settings-info-row-v4"><div><strong>系統名稱</strong><small>WEAVE WORLD</small></div><span>織寫世界</span></div><div class="settings-info-row-v4"><div><strong>目前版本號</strong><small>版本資訊</small></div><span>測試版 v8.68</span></div><div class="settings-info-row-v4"><div><strong>最後更新日期</strong><small>依目前日期自動更新</small></div><span id="lastUpdatedDate"></span></div></section>
+<div class="settings-info-row-v4"><div><strong>系統名稱</strong><small>WEAVE WORLD</small></div><span>織寫世界</span></div><div class="settings-info-row-v4"><div><strong>目前版本號</strong><small>版本資訊</small></div><span>正式版 v0.01</span></div><div class="settings-info-row-v4"><div><strong>最後更新日期</strong><small>依目前日期自動更新</small></div><span id="lastUpdatedDate"></span></div></section>
 </div></div>`;
 // Settings index navigation: desktop right rail, mobile compact horizontal rail.
 const settingsIndexLinks=$$('[data-settings-target]');
