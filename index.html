@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="2bbee6686e88">
+<meta name="wyw-build" content="a30972c20831">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='2bbee6686e88';
+var BUILD_STAMP='a30972c20831';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6749,16 +6749,14 @@ function openRolePicker(select,onDone){
  overlay.style.display='flex';overlay.style.zIndex='30001';overlay.style.zIndex='30001';
  overlay.innerHTML='<section class="modal article-role-picker" role="dialog" aria-modal="true"><h3>選擇角色</h3>'+
   '<div class="field article-role-search-field"><input type="search" data-picker-search placeholder="搜尋角色名稱或別名…"></div>'+
-  '<div class="article-role-options" data-picker-list></div>'+
-  '<div class="actions"><button type="button" data-picker-done>完成</button></div></section>';
+  '<div class="article-role-options" data-picker-list></div></section>';
  document.body.appendChild(overlay);
  var list=overlay.querySelector('[data-picker-list]'),
   search=overlay.querySelector('[data-picker-search]'),
   picked=items.find(function(x){return x.id===select.value;})||items[0];
  function close(){overlay.remove();}
  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
- overlay.querySelector('[data-picker-done]').onclick=function(){
-  close();if(picked)onDone(picked);};
+
  function draw(){
   var q=search.value.trim().toLowerCase();
   var rows=items.filter(function(x,i){
@@ -6772,7 +6770,8 @@ function openRolePicker(select,onDone){
     (picked&&picked.id===x.id?' checked':'')+'></label>';}).join('');
   list.querySelectorAll('input[type=radio]').forEach(function(r){
    r.onchange=function(){
-    picked=items.find(function(x){return x.id===r.value;});};});
+    picked=items.find(function(x){return x.id===r.value;});
+    close();if(picked)onPick(picked);};});
  }
  search.oninput=draw;draw();
 }
