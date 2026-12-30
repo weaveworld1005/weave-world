@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="1f9c0d2d1edf">
+<meta name="wyw-build" content="0c4493e9011d">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -4921,8 +4921,8 @@ function goSettingsSync(){
  var menu=document.getElementById('profileMenu');
  if(menu)menu.hidden=true;
  state.stayInSyncUntil=Date.now()+30000;
- if(typeof window.go==='function')window.go('settings');
- else{var b=document.querySelector('[data-page="settings"]');if(b)b.click();}
+ if(typeof window.go==='function')window.go('datasync');
+ else{var b=document.querySelector('[data-page="datasync"]');if(b)b.click();}
  ensureSyncSection();refreshChoice();
  var tries=0;
  var timer=setInterval(function(){
@@ -5087,7 +5087,7 @@ function syncSectionHTML(){
  +'Repository access 只選 <b>這個網站所在的倉庫</b>一個，'
  +'Permissions 的 Contents 選 Read and write。權杖只存在這台裝置的瀏覽器，不會寫進網站程式或資料。</p>'
  +'<h3>單一倉庫保存</h3><p class="wyw-note">網站、資料與圖片都在同一個倉庫：編輯保存後自動寫入同倉庫 data.json，不用手動發布。'
- +'凡是填寫圖片網址的地方旁邊都有「上傳圖片」按鈕，選好的圖片會上傳到同倉庫 images 資料夾，網站資料只記圖片網址；也可以繼續貼外部圖片網址。上傳的字體存同倉庫 fonts 資料夾。換裝置時在新裝置貼上同一權杖連接，就能載入同一份資料。'
+ +'凡是填寫圖片網址的地方旁邊都有「上傳圖片」按鈕：已連接權杖時圖片上傳到同倉庫 images 資料夾、網站資料只記圖片網址；還沒連接時圖片直接存進網站資料。也可以繼續貼外部圖片網址。上傳的字體存同倉庫 fonts 資料夾。換裝置時在新裝置貼上同一權杖連接，就能載入同一份資料。'
  +'注意：倉庫公開時 data.json 與 images 裡的內容別人也看得到。</p>'
  +'<p class="wyw-note">上傳的字體檔會同步到倉庫的 fonts 資料夾，字體清單也一起同步，'
  +'兩台裝置開啟 A 都能選用同一份字體；選用時這台裝置還沒有字體檔會自動下載並存在這台裝置，'
@@ -5153,9 +5153,6 @@ function wireSyncSection(){
 function restoreSyncView(clearMarker){
  var sec=document.getElementById('settings-github');
  if(!sec)return false;
- document.querySelectorAll('[data-settings-target]').forEach(function(x){
-  x.classList.toggle('active',x.getAttribute('data-settings-target')==='github');
- });
  sec.scrollIntoView({block:'start'});
  if(clearMarker){try{origRemove.call(localStorage,RETURN_KEY)}catch(e){}}
  return true;
@@ -5166,29 +5163,18 @@ function ensureSyncSection(){
  if(fontNote&&fontNote.textContent.indexOf('字體檔保存在此瀏覽器')>=0)
   fontNote.textContent='支援 WOFF2、WOFF、TTF、OTF。有 GitHub 同步時，字體檔與清單會同步到倉庫 fonts 資料夾，另一台裝置選用時自動下載。';
  if(state.loaded&&state.initialText==null)state.initialText=lsGet(KEY);
- var nav=document.querySelector('.settings-index-v4');
- var systemSec=document.getElementById('settings-system');
- if(!nav||!systemSec)return;
+ var host=document.getElementById('wywDataSyncHost');
+ if(!host)return;
  if(document.getElementById('settings-github')){refreshChoice();return;}
- // 目錄頁籤：插在「系統資訊」之前（即資料管理與系統資訊之間）
- var systemTab=nav.querySelector('[data-settings-target="system"]');
- if(systemTab&&!nav.querySelector('[data-settings-target="github"]')){
-  var tab=document.createElement('button');
-  tab.className='settings-index-link';tab.type='button';tab.setAttribute('data-settings-target','github');
-  tab.innerHTML='<span class="index-symbol">⇅</span><span><b>GitHub 同步</b><small>SYNC</small></span>';
-  nav.insertBefore(tab,systemTab);
- }
- // 內容區段：插在「系統資訊」卡片之前，樣式比照其他設定卡片
  var sec=document.createElement('section');
  sec.className='card setting-section-v4';sec.id='settings-github';
  sec.innerHTML=syncSectionHTML();
- systemSec.parentNode.insertBefore(sec,systemSec);
- var num=systemSec.querySelector('.setting-number-v4');
- if(num)num.textContent='09 / ABOUT';
+ host.appendChild(sec);
  wireSyncSection();
  // 同步操作後設定頁若重繪，回到 GitHub 同步區，不要被帶回頁面頂端/首頁
  if(returnToSyncFresh()||(state.stayInSyncUntil&&Date.now()<state.stayInSyncUntil))restoreSyncView(false);
 }
+window.__wywEnsureSyncSection=ensureSyncSection;
 function startSyncSection(){
  ensureSyncSection();
  // 設定頁是動態產生的：每次畫面重繪後檢查，缺了就補上（補上後不再重複）
@@ -5200,8 +5186,8 @@ function startSyncSection(){
   var timer=setInterval(function(){
    tries++;
    if(!document.getElementById('settings-github')){
-    if(typeof window.go==='function')window.go('settings');
-    else{var b=document.querySelector('[data-page="settings"]');if(b)b.click();}
+    if(typeof window.go==='function')window.go('datasync');
+    else{var b=document.querySelector('[data-page="datasync"]');if(b)b.click();}
     ensureSyncSection();
    }
    if(restoreSyncView(true)||tries>=10){
@@ -6463,7 +6449,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='1f9c0d2d1edf';
+var BUILD_STAMP='0c4493e9011d';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6735,47 +6721,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="wyw-formal-sync-page-style">
-#wywDataSyncStatus{white-space:pre-line;background:rgba(127,127,127,.12);border-radius:8px;padding:10px 12px;margin:0 0 14px;line-height:1.6}
 .wyw-datasync-note{color:var(--muted,#777);font-size:13px;line-height:1.7;margin:10px 0}
-.wyw-datasync-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 </style>
 <script id="wyw-formal-data-sync-page">
 function renderDataSync(v){
- var token='';
- try{token=(localStorage.getItem('wyw_github_token_v1')||'').trim();}catch(e){}
- var online=navigator.onLine!==false;
- var status=token
-  ?(online?'已連接 GitHub 同步。編輯保存後會自動上傳到倉庫。'
-           :'已連接 GitHub 同步，但目前沒有網路；恢復網路後會自動同步。')
-  :'尚未連接 GitHub 同步：資料目前只存在這台裝置。';
  v.innerHTML=header('WORKSPACE / DATA SYNC','資料同步',
   '把這台裝置的資料保存到雲端，換裝置也能接著寫。')
-  +'<section class="card setting-section-v4">'
-  +'<div id="wywDataSyncStatus">'+status+'</div>'
-  +'<p class="wyw-datasync-note">目前雲端儲存用 GitHub 同步：網站、資料與圖片都在同一個倉庫，'
-  +'編輯保存後自動寫入倉庫 data.json，上傳的圖片放在 images 資料夾，字體放在 fonts 資料夾。</p>'
+  +'<div id="wywDataSyncHost"></div>'
   +'<p class="wyw-datasync-note">還沒連接時，資料只存在這台裝置的瀏覽器裡：換裝置看不到，'
-  +'清除瀏覽資料也會遺失。連接後換裝置只要貼上同一支權杖，就能載入同一份資料。</p>'
-  +'<div class="wyw-datasync-row">'
-  +'<button type="button" class="primary" id="wywGoSyncSettings">前往 GitHub 同步設定</button>'
-  +'</div></section>';
- var btn=document.getElementById('wywGoSyncSettings');
- if(btn)btn.addEventListener('click',function(){
-  if(typeof go==='function')go('settings');
-  else{var b=document.querySelector('[data-page="settings"]');if(b)b.click();}
-  var tries=0;
-  var timer=setInterval(function(){
-   tries++;
-   var sec=document.getElementById('settings-github');
-   if(sec){
-    document.querySelectorAll('[data-settings-target]').forEach(function(x){
-     x.classList.toggle('active',x.getAttribute('data-settings-target')==='github');
-    });
-    sec.scrollIntoView({block:'start'});
-    clearInterval(timer);
-   }else if(tries>=20)clearInterval(timer);
-  },150);
- });
+  +'清除瀏覽資料也會遺失。連接後換裝置只要貼上同一支權杖，就能載入同一份資料。</p>';
+ if(typeof window.__wywEnsureSyncSection==='function')window.__wywEnsureSyncSection();
 }
 </script>
 
@@ -6814,6 +6769,41 @@ function uploadImage(file){
   });
  });
 }
+function fileToDataUrl(file){
+ // 未連接 GitHub：圖片直接存進網站資料（data URL），過大先縮圖壓縮
+ return new Promise(function(resolve,reject){
+  var readRaw=function(){
+   var r=new FileReader();
+   r.onload=function(){resolve(String(r.result||''))};
+   r.onerror=function(){reject(new Error('讀取圖片失敗'))};
+   r.readAsDataURL(file);
+  };
+  if(file.type==='image/svg+xml'||file.type==='image/gif'||file.size<=300*1024){readRaw();return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+   try{
+    var maxSide=1600,scale=Math.min(1,maxSide/Math.max(img.naturalWidth||1,img.naturalHeight||1));
+    var canvas=document.createElement('canvas');
+    var quality=0.85,out='';
+    for(var attempt=0;attempt<6;attempt++){
+     canvas.width=Math.max(1,Math.round((img.naturalWidth||1)*scale));
+     canvas.height=Math.max(1,Math.round((img.naturalHeight||1)*scale));
+     var ctx=canvas.getContext('2d');
+     ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+     ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     out=canvas.toDataURL('image/jpeg',quality);
+     if(out.length<=900*1024)break;
+     quality-=0.15;scale*=0.75;
+     if(quality<0.4)break;
+    }
+    URL.revokeObjectURL(url);
+    resolve(out);
+   }catch(e){URL.revokeObjectURL(url);readRaw();}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);readRaw();};
+  img.src=url;
+ });
+}
 var IMG_HINT=/(圖片網址|圖片路徑|封面|頭像|書籍圖片|角色圖片|名片圖片|世界圖片|百業圖片)/;
 function isImageUrlInput(el){
  if(!el||el.tagName!=='INPUT')return false;
@@ -6841,27 +6831,21 @@ function attach(el){
  note.className='wyw-img-upload-note';note.hidden=true;
  var fileInput=document.createElement('input');
  fileInput.type='file';fileInput.accept='image/*';fileInput.hidden=true;
- btn.addEventListener('click',function(){
-  if(!token()){
-   note.hidden=false;
-   note.textContent='上傳圖片需要先連接權杖：請到偏好設定「GitHub 同步」貼上權杖並按「連接並載入」，再回來上傳。';
-   return;
-  }
-  fileInput.click();
- });
+ btn.addEventListener('click',function(){fileInput.click();});
  fileInput.addEventListener('change',function(){
   var file=fileInput.files&&fileInput.files[0];
   fileInput.value='';
   if(!file)return;
   btn.disabled=true;btn.textContent='上傳中…';note.hidden=false;
-  note.textContent='正在把圖片上傳到倉庫 images 資料夾…';
-  uploadImage(file).then(function(url){
+  var connected=!!token();
+  note.textContent=connected?'正在把圖片上傳到倉庫 images 資料夾…':'正在把圖片存進網站資料…';
+  (connected?uploadImage(file):fileToDataUrl(file)).then(function(url){
    el.value=url;
    el.dispatchEvent(new Event('input',{bubbles:true}));
    el.dispatchEvent(new Event('change',{bubbles:true}));
-   note.textContent='圖片已上傳，網址已填好。剛上傳的圖片可能要等一會兒才顯示。';
+   note.textContent=connected?'圖片已上傳，網址已填好。剛上傳的圖片可能要等一會兒才顯示。':'圖片已存進網站資料，保存後就會跟著資料一起走。';
   }).catch(function(e){
-   note.textContent='圖片上傳失敗（'+e.message+'）。請確認權杖已連接、只授權這個倉庫且 Contents 是 Read and write，再試一次。';
+   note.textContent='圖片上傳失敗（'+e.message+'）。'+(connected?'請確認權杖只授權這個倉庫且 Contents 是 Read and write，再試一次。':'請換一張圖片再試一次。');
   }).then(function(){btn.disabled=false;btn.textContent='上傳圖片';});
  });
  if(el.parentNode){
@@ -6888,7 +6872,7 @@ function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
 else start();
-window.__wywFormalUpload={owner:OWNER,repo:REPO,uploadImage:uploadImage,isImageUrlInput:isImageUrlInput,scan:scan};
+window.__wywFormalUpload={owner:OWNER,repo:REPO,uploadImage:uploadImage,fileToDataUrl:fileToDataUrl,isImageUrlInput:isImageUrlInput,scan:scan};
 })();
 </script>
 
@@ -6966,7 +6950,7 @@ if(Object.prototype.hasOwnProperty.call(db,'navigationHistory')){delete db.navig
 try{if(!db.settings.codenameMoved654){(db.encyclopediaEntries||[]).forEach(e=>{if(Array.isArray(e.info)){const ci=e.info.findIndex(x=>x.type==='codename');if(ci>=0){const[item]=e.info.splice(ci,1);let at=e.info.findIndex(x=>x.type==='affiliation'||String(x.label||'').trim()==='所屬勢力');if(at<0)at=e.info.findIndex(x=>String(x.label||'').trim()==='萌點');if(at<0)at=e.info.findIndex(x=>x.type==='category'&&String(x.label||'').trim()==='其他資訊');e.info.splice(at+1,0,item)}}});db.settings.codenameMoved654=true;persist()}}catch(e){}
 try{if(!db.settings.charFieldsRemoved652){[...(db.encyclopediaEntries||[]),...(db.roles||[])].forEach(e=>{if(Array.isArray(e.info))e.info=e.info.filter(x=>!(x.type==='field'&&['出生地區','活動範圍'].includes(String(x.label||'').trim())))});db.settings.charFieldsRemoved652=true;persist()}}catch(e){}
 // 舊版曾支援本機圖片；升級後移除舊圖片檔案資料，只保留網址欄位。
-try{if(Array.isArray(db.galleryItems)){db.galleryItems=db.galleryItems.filter(item=>/^https?:\/\//i.test(String(item.externalUrl||'').trim())).map(item=>{const clean={...item,externalUrl:String(item.externalUrl||'').trim()};delete clean.localImage;delete clean.imageBlob;delete clean.blob;delete clean.dataUrl;delete clean.mime;delete clean.size;return clean});delete db.galleryImages;persist()}if('indexedDB' in window)indexedDB.deleteDatabase('wyw_gallery_assets_v1')}catch(e){}
+try{if(Array.isArray(db.galleryItems)){db.galleryItems=db.galleryItems.filter(item=>/^(https?:\/\/|data:image\/)/i.test(String(item.externalUrl||'').trim())).map(item=>{const clean={...item,externalUrl:String(item.externalUrl||'').trim()};delete clean.localImage;delete clean.imageBlob;delete clean.blob;delete clean.dataUrl;delete clean.mime;delete clean.size;return clean});delete db.galleryImages;persist()}if('indexedDB' in window)indexedDB.deleteDatabase('wyw_gallery_assets_v1')}catch(e){}
 // 圖庫僅保存 http(s) 圖片網址，不使用本機圖片檔案或 IndexedDB。
 let galleryObjectUrls=[];
 function galleryImageType(file){const ext=String(file.name||'').split('.').pop().toLowerCase();const byExt={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',avif:'image/avif',bmp:'image/bmp'};return file.type&&file.type.startsWith('image/')?file.type:(byExt[ext]||'')}
@@ -7042,7 +7026,7 @@ const DEFAULT_AVATAR_MASK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAugAAAK
 function defaultAvatarMarkup(){return `<span class="default-avatar-feather" aria-label="預設羽毛筆圖示" style="--avatar-mask:url('${DEFAULT_AVATAR_MASK}')"></span>`}
 function applyProfileImage(){
 const url=String(db.settings.profileImageUrl||'').trim();
-const safe=/^https?:\/\//i.test(url)?url:'';
+const safe=/^(https?:\/\/|data:image\/)/i.test(url)?url:'';
 $$('.avatar').forEach(el=>{el.innerHTML=safe?`<img src="${esc(safe)}" alt="個人頭像" onerror="this.remove();this.parentElement.innerHTML=defaultAvatarMarkup()">`:defaultAvatarMarkup()});
 const name=$('#menuProfileName');if(name)name.textContent=(db.settings.displayName||'').trim()||'創作者';
 }
@@ -7226,7 +7210,7 @@ function refreshImageUrlPreview(input){
  if(!preview){preview=document.createElement('div');preview.className='image-url-preview';field.insertBefore(preview,input)}
  const url=String(input.value||'').trim();
  preview.classList.add('visible');
- if(!/^https?:\/\//i.test(url)){preview.innerHTML=typeof defaultAvatarMarkup==='function'?defaultAvatarMarkup():'';return}
+ if(!/^(https?:\/\/|data:image\/)/i.test(url)){preview.innerHTML=typeof defaultAvatarMarkup==='function'?defaultAvatarMarkup():'';return}
  preview.innerHTML=`<img src="${esc(url)}" alt="圖片預覽"><span class="preview-error" hidden>無法載入圖片，請檢查網址。</span>`;
  const img=preview.querySelector('img'),error=preview.querySelector('.preview-error');
  img.onerror=()=>{img.hidden=true;error.hidden=false};
@@ -7943,7 +7927,7 @@ const hostEl=$('#encySupplementFields');if(!hostEl)return;hostEl.querySelectorAl
 $('#encyExportSite').onclick=()=>exportCharacterProfile(entry,'characterprofile').catch(error=>{console.error('匯出網站失敗',error);alert('匯出網站失敗，請稍後再試。')}); $('#encyEditSections').onclick=()=>openSectionVisDialog('character',entry);
  }else{
   $('#encyWorldTagsBtn')?.addEventListener('click',()=>{if(saveEncyclopediaEntry(true))openEntryWorldTags(entry)});
-  $('#encyImageInline')?.addEventListener('input',()=>{const url=String($('#encyImageInline').value||'').trim(),image=$('.encyclopedia-infobox-image');if(image)image.innerHTML=/^https?:\/\//i.test(url)?`<img src="${esc(url)}" alt="${esc(entry.name||'角色圖片')}">`:'<span class="default-cover-icon" aria-hidden="true"></span>'});
+  $('#encyImageInline')?.addEventListener('input',()=>{const url=String($('#encyImageInline').value||'').trim(),image=$('.encyclopedia-infobox-image');if(image)image.innerHTML=/^(https?:\/\/|data:image\/)/i.test(url)?`<img src="${esc(url)}" alt="${esc(entry.name||'角色圖片')}">`:'<span class="default-cover-icon" aria-hidden="true"></span>'});
   const rerenderInfo=()=>{info.forEach((item,i)=>{const l=$(`[data-ency-label="${i}"]`);if(l)item.label=String(l.value);if(item.type!=='category')item.value=collectCharInfoValue(item,i)});renderEncyclopediaEntry()};
   $('#encyAddInfo').onclick=()=>{info.push({id:id(),type:'field',label:'',value:''});renderEncyclopediaEntry()};
   $('#encyAddCategory').onclick=()=>{info.push({id:id(),type:'category',label:''});renderEncyclopediaEntry()};
@@ -7998,7 +7982,7 @@ $('#encyExportSite').onclick=()=>exportCharacterProfile(entry,'characterprofile'
    const name=$('#encyName').value.trim();if(!name){showNotice('角色名稱不能留白。');return false}
    info.forEach((item,i)=>{if(item.type==='alias'||item.type==='realname'){item.label=item.type==='alias'?'別名':'本名';item.value=String($(`[data-ency-value="${i}"]`)?.value||'').trim()}else if(item.type==='affiliation'){item.affiliationKind=String($(`[data-ency-aff-kind="${i}"]`)?.value||item.affiliationKind||'勢力');item.affiliationOther=String($(`[data-ency-aff-other="${i}"]`)?.value??item.affiliationOther??'').trim();item.label=affiliationLabel(item);item.value=String($(`[data-ency-value="${i}"]`)?.value||'').trim()}else if(CHAR_INFO_DEDICATED[item.type]){item.label=CHAR_INFO_DEDICATED[item.type];item.value=collectCharInfoValue(item,i).trim()}else{item.label=String($(`[data-ency-label="${i}"]`)?.value||'').trim();if(item.type==='field')item.value=String($(`[data-ency-value="${i}"]`)?.value||'').trim()}});
    entry.name=name;const aliasItem=info.find(x=>x.type==='alias');entry.alias=aliasItem?String(aliasItem.value||'').trim():'';entry.summary=$('#encySummary').value.trim();entry.image=String($('#encyImageInline')?.value||'').trim();entry.infoBoxTitle=$('#encyInfoBoxTitle').value.trim();entry.content=$('#encyContent').value;if(supplementEditing){entry.supplementTitle=String($('#encySupplementTitle')?.value||'').trim()||'補充資料';entry.supplementText=String($('#encySupplementText')?.value||'');entry.supplementInfo=[...document.querySelectorAll('#encySupplementFields [data-supp-row]')].map(r=>({type:r.dataset.suppRow,label:String(r.querySelector('[data-supp-label]')?.value||'').trim(),value:String(r.querySelector('[data-supp-value]')?.value||'').trim()})).filter(x=>x.label||x.value);}db.settings.quickbarItems=encQuickbarItems;entry.info=info.filter(x=>x.type==='alias'||x.type==='realname'||x.label||x.type==='field'&&x.value);entry.updated=now();
-   if(entry.image&&!/^https?:\/\//i.test(entry.image)){showNotice('圖片網址請使用 http:// 或 https:// 開頭。');return false}
+   if(entry.image&&!/^(https?:\/\/|data:image\/)/i.test(entry.image)){showNotice('請填圖片網址，或用「上傳圖片」選圖。');return false}
    persist();if(stayEditing)return true;encyclopediaEditing=false;renderEncyclopediaEntry();return true;
   };
   $('#encySave').onclick=()=>saveEncyclopediaEntry(false);
@@ -8099,7 +8083,7 @@ async function renderGallery(v){
  const renderCards=async()=>{releaseGalleryObjectUrls();let items=db.galleryItems.filter(x=>(selected==='all'||x.categoryId===selected)&&(!search.value.trim()||[x.name||''].join(' ').toLowerCase().includes(search.value.trim().toLowerCase())));if(sort.value==='oldest')items.sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));else if(sort.value==='name')items.sort((a,b)=>(a.name||'').localeCompare(b.name||''));else if(sort.value==='large')items.sort((a,b)=>(b.size||0)-(a.size||0));else items.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  if(!items.length){grid.innerHTML='<div class="empty">這個分類目前沒有圖片。<br>新增圖片後就會顯示在這裡。</div>';return}
  grid.innerHTML=items.map(x=>{const categoryName=String(db.galleryCategories.find(c=>c.id===x.categoryId)?.name||'').trim();const thumbClass=categoryName==='角色'?'gallery-thumb-role':(categoryName?'gallery-thumb-archive':'');return `<article class="gallery-card" data-gallery-card="${esc(x.id)}"><div class="gallery-thumb ${thumbClass}" data-gallery-thumb="${esc(x.id)}"><span class="muted">載入中…</span></div><div class="gallery-card-title" title="${esc(x.name)}">${esc(x.name)}</div><div class="gallery-card-actions"><button data-gallery-external="${esc(x.id)}" ${x.externalUrl?'':'disabled'} title="${x.externalUrl?'複製圖片網址':'尚未設定圖片網址'}">複製網址</button><button data-gallery-edit="${esc(x.id)}">編輯</button></div></article>`}).join('');
- for(const x of items){const node=grid.querySelector(`[data-gallery-thumb="${CSS.escape(x.id)}"]`);if(node){const url=String(x.externalUrl||'').trim();if(/^https?:\/\//i.test(url))node.innerHTML=`<img src="${esc(url)}" alt="${esc(x.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=muted>無法載入圖片</span>'">`;else node.innerHTML='<span class=muted>尚未設定有效圖片網址</span>'}}
+ for(const x of items){const node=grid.querySelector(`[data-gallery-thumb="${CSS.escape(x.id)}"]`);if(node){const url=String(x.externalUrl||'').trim();if(/^(https?:\/\/|data:image\/)/i.test(url))node.innerHTML=`<img src="${esc(url)}" alt="${esc(x.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=muted>無法載入圖片</span>'">`;else node.innerHTML='<span class=muted>尚未設定有效圖片網址</span>'}}
  const copyText=async(value)=>{
   const text=String(value??'');if(!text)throw new Error('沒有可複製的網址');
   // Clipboard API may reject in mobile browsers (especially after an async IndexedDB read).
@@ -8118,7 +8102,7 @@ async function renderGallery(v){
    const name=String(d.name||'').trim(),externalUrl=String(d.externalUrl||'').trim();
    if(!name){alert('請輸入圖片名稱。');return}
    if(!externalUrl){alert('請輸入圖片網址。');return}
-   if(!/^https?:\/\//i.test(externalUrl)){alert('圖片網址請使用 http:// 或 https:// 開頭。');return}
+   if(!/^(https?:\/\/|data:image\/)/i.test(externalUrl)){alert('請填圖片網址，或用「上傳圖片」選圖。');return}
    item.name=name;item.externalUrl=externalUrl;item.categoryId=String(d.categoryId||'');persist();renderGallery(v)
   },{name:item.name,externalUrl:item.externalUrl||'',categoryId:item.categoryId||''});
   const fields=$('#modalFields'),categorySelect=fields.querySelector('select[name="categoryId"]');
@@ -8129,7 +8113,7 @@ async function renderGallery(v){
   preview.innerHTML='<span class="muted">圖片載入中…</span>';
   if(externalField)fields.insertBefore(preview,externalField);else fields.prepend(preview);
   const showPreview=src=>{if(!preview.isConnected)return;if(!src){preview.innerHTML='<span class="muted">目前沒有可預覽的圖片</span>';return}const img=document.createElement('img');img.src=src;img.alt=item.name;img.style.cssText='width:100%;height:100%;object-fit:contain';img.onerror=()=>{preview.textContent='無法載入圖片預覽'};preview.replaceChildren(img)};
-  externalInput?.addEventListener('input',()=>{const url=String(externalInput.value||'').trim();showPreview(/^https?:\/\//i.test(url)?url:'')});
+  externalInput?.addEventListener('input',()=>{const url=String(externalInput.value||'').trim();showPreview(/^(https?:\/\/|data:image\/)/i.test(url)?url:'')});
   if(item.externalUrl)showPreview(item.externalUrl);else showPreview('');
   const modalActions=$('#modalBack .modal-actions');
   const deleteRecord=document.createElement('button');deleteRecord.type='button';deleteRecord.className='danger';deleteRecord.textContent='刪除圖片';deleteRecord.dataset.galleryDeleteAction='true';
@@ -8142,7 +8126,7 @@ async function renderGallery(v){
   $('#modalTitle').textContent='新增圖片';
   $('#modalFields').innerHTML='<div class="field"><label for="galleryNewImageUrl">圖片網址</label><input id="galleryNewImageUrl" type="url" placeholder="輸入圖片網址" autocomplete="url"></div><div class="field"><label for="galleryNewImageName">圖片名稱</label><input id="galleryNewImageName" type="text" placeholder="輸入圖片名稱"></div><div class="field"><label for="galleryNewImageCategory">圖片分類</label><select id="galleryNewImageCategory"><option value="">未分類</option>'+db.galleryCategories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')+'</select></div>';
   $('#modalBack').style.display='flex';$('#modalCancel').textContent='取消';$('#modalCancel').onclick=closeModal;$('#modalSave').textContent='新增圖片';$('#modalSave').style.display='';$('#modalSave').disabled=false;
-  $('#modalSave').onclick=()=>{const url=String($('#galleryNewImageUrl')?.value||'').trim(),name=String($('#galleryNewImageName')?.value||'').trim(),categoryId=String($('#galleryNewImageCategory')?.value||'');if(!url){showNotice('請輸入圖片網址。');return}if(!/^https?:\/\//i.test(url)){showNotice('圖片網址請使用 http:// 或 https:// 開頭。');return}if(!name){showNotice('請輸入圖片名稱。');return}db.galleryItems.push({id:id(),name,externalUrl:url,categoryId,mime:'',size:0,createdAt:new Date().toISOString()});persist();closeModal();renderCategories();renderCards();status.textContent=`已新增「${name}」。`};
+  $('#modalSave').onclick=()=>{const url=String($('#galleryNewImageUrl')?.value||'').trim(),name=String($('#galleryNewImageName')?.value||'').trim(),categoryId=String($('#galleryNewImageCategory')?.value||'');if(!url){showNotice('請輸入圖片網址。');return}if(!/^(https?:\/\/|data:image\/)/i.test(url)){showNotice('請填圖片網址，或用「上傳圖片」選圖。');return}if(!name){showNotice('請輸入圖片名稱。');return}db.galleryItems.push({id:id(),name,externalUrl:url,categoryId,mime:'',size:0,createdAt:new Date().toISOString()});persist();closeModal();renderCategories();renderCards();status.textContent=`已新增「${name}」。`};
  };
  renderCategories();await renderCards();
  $('#galleryUploadButton').onclick=openGalleryAddDialog;search.oninput=renderCards;sort.onchange=renderCards;
@@ -8168,8 +8152,8 @@ function editPairingInfo(book){
  ],d=>{
   const makeSide=(which)=>{const entryId=d[which+'Role']||'';const entry=entryId?encyclopediaEntries.find(item=>item.id===entryId):null;return entry?{characterprofileId:entry.id,name:roleNameForPair(entry),image:roleImageForPair(entry)}:{characterprofileId:'',name:String(d[which+'Name']||'').trim(),image:String(d[which+'Image']||'').trim()}};
   const mode=['none','heart','cross','custom'].includes(d.symbolMode)?d.symbolMode:'heart';const custom=String(d.symbolCustom||'').trim();const symbol=mode==='none'?'':mode==='heart'?'♡':mode==='cross'?'×':custom;const next={left:makeSide('left'),right:makeSide('right'),symbol,symbolMode:mode,symbolCustom:mode==='custom'?custom:'',tags:String(d.tags||'').split(/[、,，\n]+/).map(x=>x.trim()).filter(Boolean),customItems:(window.__cpCustomItems||[]).filter(x=>String(x.title||'').trim()||String(x.content||'').trim())};
-  for(const side of [next.left,next.right]){if(side.image&&!/^https?:\/\//i.test(side.image)){alert('角色圖片網址請使用 http:// 或 https:// 開頭。');return}}
-  const cpImage=String(d.cpImage||'').trim();if(cpImage&&!/^https?:\/\//i.test(cpImage)){alert('CP名片圖片網址請使用 http:// 或 https:// 開頭。');return}book.image=cpImage;book.pairing=next;book.updated=now();persist();renderBook();
+  for(const side of [next.left,next.right]){if(side.image&&!/^(https?:\/\/|data:image\/)/i.test(side.image)){alert('角色請填圖片網址，或用「上傳圖片」選圖。');return}}
+  const cpImage=String(d.cpImage||'').trim();if(cpImage&&!/^(https?:\/\/|data:image\/)/i.test(cpImage)){alert('CP名片請填圖片網址，或用「上傳圖片」選圖。');return}book.image=cpImage;book.pairing=next;book.updated=now();persist();renderBook();
  },initial);$('#modalBack .modal')?.classList.add('cp-edit-modal');
  const cpItems=(Array.isArray(pair.customItems)&&pair.customItems.length?pair.customItems.map(x=>({title:x.title||'',content:x.content||''})):(pair.notes?[{title:'CP簡介',content:pair.notes}]:[]));
  window.__cpCustomItems=cpItems;
@@ -8256,7 +8240,7 @@ if(!isCP){const bookDetailButton=$('#openBookDetails');if(bookDetailButton){book
 if(isCP){const editPair=$('#editPairing');if(editPair){const openPair=()=>editPairingInfo(b);editPair.onclick=openPair;editPair.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPair()}}}}
 $('#newFolder').onclick=()=>showModal('新增資料夾',[['name','資料夾名稱','text']],d=>{db.folders.push({id:id(),[ownerField]:b.id,name:d.name,order:db.folders.filter(x=>x[ownerField]===b.id).length,created:now(),updated:now()});persist();renderBook()});
 $$('[data-new-in-folder]').forEach(x=>x.onclick=e=>{e.preventDefault();e.stopPropagation();createBookArticle(b.id,x.dataset.newInFolder,isCP)});
-$('#renameBook').onclick=()=>showModal(isCP?'編輯CP資訊':'編輯書籍資訊',isCP?[['name','CP名稱','text'],['image','CP名片圖片網址','url']]:[['name','書籍名稱','text'],['desc','書籍簡介','textarea']],d=>{if(isCP){const img=String(d.image||'').trim();if(img&&!/^https?:\/\//i.test(img)){alert('CP名片圖片網址請使用 http:// 或 https:// 開頭。');d.image=b.image||''}else d.image=img}Object.assign(b,d,{updated:now()});persist();renderBook()},b);
+$('#renameBook').onclick=()=>showModal(isCP?'編輯CP資訊':'編輯書籍資訊',isCP?[['name','CP名稱','text'],['image','CP名片圖片網址','url']]:[['name','書籍名稱','text'],['desc','書籍簡介','textarea']],d=>{if(isCP){const img=String(d.image||'').trim();if(img&&!/^(https?:\/\/|data:image\/)/i.test(img)){alert('CP名片請填圖片網址，或用「上傳圖片」選圖。');d.image=b.image||''}else d.image=img}Object.assign(b,d,{updated:now()});persist();renderBook()},b);
 $('#bookExportSite').onclick=()=>exportCharacterProfile(b,isCP?'cp':'book').catch(error=>{console.error('匯出網站失敗',error);alert('匯出網站失敗，請稍後再試。')});
 $$('[data-edit-folder]').forEach(x=>x.onclick=()=>{let f=db.folders.find(y=>y.id===x.dataset.editFolder);showModal(`編輯`,[['name','資料夾名稱','text']],d=>{f.name=d.name;f.updated=now();persist();renderBook()},f)});
 $$('[data-delete-folder]').forEach(x=>x.onclick=()=>{let f=db.folders.find(y=>y.id===x.dataset.deleteFolder);if(!f)return;showConfirmDialog(`確認刪除`,`確定要刪除「${f.name}」嗎？其中的文章會移至「待整理文章」資料夾，不會刪除文章內容。`,()=>{const holding=db.folders.find(y=>y[ownerField]===b.id&&y.id!==f.id&&y.name==='待整理文章')||{id:id(),[ownerField]:b.id,name:'待整理文章',order:db.folders.filter(y=>y[ownerField]===b.id&&y.id!==f.id).length,created:now()};if(!db.folders.includes(holding))db.folders.push(holding);db.articles.filter(a=>a.folderId===f.id).forEach(a=>{a.folderId=holding.id;a.updated=now()});db.folders=db.folders.filter(y=>y.id!==f.id);persist();renderBook()})});
@@ -8321,7 +8305,7 @@ const fields=Array.isArray(detail.fields)?detail.fields:[];
 const visible=fields.filter(f=>String(f.value||'').trim()&&String(f.label||'').trim());
 const meta=[['類型',org.category],['產業／領域',org.industry],['成立時間',org.founded],['所在地／總部',org.headquarters],['官方網站',org.website]].filter(x=>String(x[1]||'').trim());
 if(!image&&!visible.length&&!meta.length)return `<section class="catalog-browse-detail"><div class="catalog-browse-image"><div class="catalog-browse-image-empty">尚未設定組織圖片</div></div><button class="catalog-browse-info" id="openOrganizationDetails">請新增詳細資料</button></section>`;
-const metaRows=meta.map(([label,value])=>`<div class="role-detail-field"><span>${label}</span><strong>${label==='官方網站'&&/^https?:\/\//i.test(String(value))?`<a href="${esc(value)}" onclick="event.stopPropagation()">${esc(value)}</a>`:inlineMarkdown(value)}</strong></div>`).join('');
+const metaRows=meta.map(([label,value])=>`<div class="role-detail-field"><span>${label}</span><strong>${label==='官方網站'&&/^(https?:\/\/|data:image\/)/i.test(String(value))?`<a href="${esc(value)}" onclick="event.stopPropagation()">${esc(value)}</a>`:inlineMarkdown(value)}</strong></div>`).join('');
 const customRows=visible.map(f=>`<div class="role-detail-field"><span>${inlineMarkdown(f.label)}</span><strong>${inlineMarkdownLines(f.value)}</strong></div>`).join('');
 return `<section class="catalog-browse-detail"><div class="catalog-browse-image">${image?`<img src="${esc(image)}" alt="組織圖片">`:'<div class="catalog-browse-image-empty">尚未設定組織圖片</div>'}</div><div class="catalog-browse-info" id="openOrganizationDetails" role="button" tabindex="0" aria-label="編輯組織詳細資料"><div class="role-detail-fields">${metaRows}${customRows||(!metaRows?'<span class="muted">尚未新增自訂欄位</span>':'')}</div></div></section>`;
 }
@@ -8972,9 +8956,9 @@ $('#worldExportSite').onclick=()=>exportCharacterProfile(w,isOrganization?'busin
  $('#newWorldFolder').onclick=()=>showModal('新增資料夾',[['name','資料夾名稱','text']],d=>{db.folders.push({id:id(),worldId:w.id,name:d.name,order:db.folders.filter(x=>x.worldId===w.id).length,created:now(),updated:now()});persist();renderWorld()});
 if(!editing)$('#renameWorld').onclick=()=>{w.profileEditing=true;renderWorld()};
 $('#profileCancel')?.addEventListener('click',()=>{w.profileEditing=false;renderWorld()});
-$('#profileImage')?.addEventListener('input',()=>{const url=$('#profileImage').value.trim(),img=$('.encyclopedia-infobox-image');if(img)img.innerHTML=/^https?:\/\//i.test(url)?`<img src="${esc(url)}" alt="${esc(w.name)}">`:'<span class="default-cover-icon" aria-hidden="true"></span>'});
+$('#profileImage')?.addEventListener('input',()=>{const url=$('#profileImage').value.trim(),img=$('.encyclopedia-infobox-image');if(img)img.innerHTML=/^(https?:\/\/|data:image\/)/i.test(url)?`<img src="${esc(url)}" alt="${esc(w.name)}">`:'<span class="default-cover-icon" aria-hidden="true"></span>'});
 const redrawProfile=()=>renderWorld();$('#profileAddInfo')?.addEventListener('click',()=>{info.push({id:id(),type:'field',label:'',value:''});redrawProfile()});$('#profileAddCategory')?.addEventListener('click',()=>{info.push({id:id(),type:'category',label:''});redrawProfile()});$$('[data-ency-label]').forEach(el=>el.oninput=()=>{info[Number(el.dataset.encyLabel)].label=el.value});$$('[data-ency-value]').forEach(el=>el.oninput=()=>{info[Number(el.dataset.encyValue)].value=el.value});$$('[data-ency-delete]').forEach(el=>el.onclick=()=>{info.splice(Number(el.dataset.encyDelete),1);redrawProfile()});$$('[data-ency-up]').forEach(el=>el.onclick=()=>{let i=Number(el.dataset.encyUp);if(i){[info[i-1],info[i]]=[info[i],info[i-1]];redrawProfile()}});$$('[data-ency-down]').forEach(el=>el.onclick=()=>{let i=Number(el.dataset.encyDown);if(i<info.length-1){[info[i+1],info[i]]=[info[i],info[i+1]];redrawProfile()}});
-$('#profileSave')?.addEventListener('click',()=>{const name=$('#profileName').value.trim(),url=$('#profileImage').value.trim();if(!name){showNotice('名稱不能留白。');return}if(url&&!/^https?:\/\//i.test(url)){showNotice('圖片網址請使用 http:// 或 https:// 開頭。');return}w.name=name;w.alias=$('#profileAlias').value.trim();w.desc=$('#profileSummary').value.trim();w.detail={...(w.detail||{}),image:url,infoBoxTitle:$('#profileInfoTitle').value.trim(),profileInfo:info.filter(x=>x.label||x.type==='field'&&x.value)};w.image=url;w.profileContent=$('#profileContent').value;w.profileEditing=false;w.updated=now();persist();renderWorld()});
+$('#profileSave')?.addEventListener('click',()=>{const name=$('#profileName').value.trim(),url=$('#profileImage').value.trim();if(!name){showNotice('名稱不能留白。');return}if(url&&!/^(https?:\/\/|data:image\/)/i.test(url)){showNotice('請填圖片網址，或用「上傳圖片」選圖。');return}w.name=name;w.alias=$('#profileAlias').value.trim();w.desc=$('#profileSummary').value.trim();w.detail={...(w.detail||{}),image:url,infoBoxTitle:$('#profileInfoTitle').value.trim(),profileInfo:info.filter(x=>x.label||x.type==='field'&&x.value)};w.image=url;w.profileContent=$('#profileContent').value;w.profileEditing=false;w.updated=now();persist();renderWorld()});
  enableDragSort('.encyclopedia-infobox','.ency-info-edit-block','[data-ency-up]','[data-ency-down]');
 $$('[data-world-new]').forEach(x=>x.onclick=()=>createWorldArticle(w.id,x.dataset.worldNew));
  $$('[data-world-edit-folder]').forEach(x=>x.onclick=()=>{let f=db.folders.find(y=>y.id===x.dataset.worldEditFolder);if(f)showModal('編輯資料夾',[['name','資料夾名稱','text']],d=>{f.name=d.name;f.updated=now();persist();renderWorld()},f)});
@@ -9385,8 +9369,8 @@ $('#addHomeQuote').onclick=()=>{s.homeQuotes=$$('[data-home-quote]').map(x=>x.va
 $$('[data-home-quote-delete]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.homeQuoteDelete),quote=$$('[data-home-quote]')[i]?.value||'';showConfirmDialog('確認刪除主頁文案',`確定要刪除這組主頁文案嗎？「${quote.trim().slice(0,60)||'尚未填寫的文案'}${quote.trim().length>60?'⋯':''}」將不再於主頁輪播顯示；其他文案不受影響。`,()=>{s.homeQuotes=$$('[data-home-quote]').map(x=>x.value);pushTrash('settingQuote',{quote},{index:i});s.homeQuotes.splice(i,1);renderSettings($('#view'))})});
 $('#saveHomeQuotes').onclick=()=>{s.homeQuotes=$$('[data-home-quote]').map(x=>x.value.trim()).filter(Boolean);if(!s.homeQuotes.length){alert('請至少保留一組主頁文案。');return}s.homeQuotes=s.homeQuotes.slice(0,100);persist();alert('主頁詩句已保存。')};
 $('#restoreHomeQuotes').onclick=()=>showConfirmDialog('恢復預設文案','恢復成三組預設主頁詩句？目前文案將被取代。',()=>{s.homeQuotes=structuredClone(seed.settings.homeQuotes);persist();renderSettings($('#view'));alert('已恢復預設文案。')},'恢復預設');
-$('#backup').onclick=()=>{try{const backup=structuredClone(db);delete backup.galleryImages;backup.galleryItems=(backup.galleryItems||[]).map(item=>({...item,externalUrl:String(item.externalUrl||'').trim()}));if(backup.galleryItems.some(item=>!/^https?:\/\//i.test(item.externalUrl)))throw new Error('圖庫內有圖片尚未設定有效的 http:// 或 https:// 網址，請先補上網址再匯出。');download('weave-your-world-backup.json',JSON.stringify(backup,null,2),'application/json')}catch(err){alert('JSON 匯出失敗：'+(err.message||'請檢查圖庫圖片網址。'))}};
-$('#restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.books)||!Array.isArray(x.articles)||!x.settings||!Array.isArray(x.worlds)||!Array.isArray(x.folders))throw Error('格式不符');const galleryItems=Array.isArray(x.galleryItems)?x.galleryItems:[];if(galleryItems.some(i=>!i.id||!/^https?:\/\//i.test(String(i.externalUrl||''))))throw Error('備份中的圖庫圖片必須全部使用有效的 http:// 或 https:// 圖片網址。');let summary=`備份摘要：${x.books.length} 本書籍、${(x.roles||[]).length} 個角色、${x.articles.length} 篇文章、${x.worlds.length} 個世界觀、${(x.folders||[]).length} 個資料夾、${(x.inspirations||[]).length} 則靈感、${(x.settings.swatches||[]).length} 個色票、${galleryItems.length} 張圖庫圖片、${(x.galleryCategories||[]).length} 個圖庫分類。`;
+$('#backup').onclick=()=>{try{const backup=structuredClone(db);delete backup.galleryImages;backup.galleryItems=(backup.galleryItems||[]).map(item=>({...item,externalUrl:String(item.externalUrl||'').trim()}));if(backup.galleryItems.some(item=>!/^(https?:\/\/|data:image\/)/i.test(item.externalUrl)))throw new Error('圖庫內有圖片尚未設定有效的 http:// 或 https:// 網址，請先補上網址再匯出。');download('weave-your-world-backup.json',JSON.stringify(backup,null,2),'application/json')}catch(err){alert('JSON 匯出失敗：'+(err.message||'請檢查圖庫圖片網址。'))}};
+$('#restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.books)||!Array.isArray(x.articles)||!x.settings||!Array.isArray(x.worlds)||!Array.isArray(x.folders))throw Error('格式不符');const galleryItems=Array.isArray(x.galleryItems)?x.galleryItems:[];if(galleryItems.some(i=>!i.id||!/^(https?:\/\/|data:image\/)/i.test(String(i.externalUrl||''))))throw Error('備份中的圖庫圖片必須全部使用有效的 http:// 或 https:// 圖片網址。');let summary=`備份摘要：${x.books.length} 本書籍、${(x.roles||[]).length} 個角色、${x.articles.length} 篇文章、${x.worlds.length} 個世界觀、${(x.folders||[]).length} 個資料夾、${(x.inspirations||[]).length} 則靈感、${(x.settings.swatches||[]).length} 個色票、${galleryItems.length} 張圖庫圖片、${(x.galleryCategories||[]).length} 個圖庫分類。`;
 $('#importSummary').textContent=summary;showConfirmDialog('確認匯入 JSON',summary+'\n\n匯入會以備份內容取代目前資料；圖庫只會匯入圖片網址。請先備份現有資料，確定匯入？',()=>{try{let next={...structuredClone(seed),...x,settings:{...seed.settings,...x.settings}};delete next.galleryImages;if(!Array.isArray(next.galleryCategories))next.galleryCategories=[];if(!Array.isArray(next.galleryItems))next.galleryItems=[];delete next.navigationHistory;next.galleryItems=next.galleryItems.map(item=>({...item,externalUrl:String(item.externalUrl||'').trim()}));if(!Array.isArray(next.settings.swatches))next.settings.swatches=structuredClone(seed.settings.swatches);if(!Array.isArray(next.roles))next.roles=[];if(!Array.isArray(next.settings.homeQuotes))next.settings.homeQuotes=structuredClone(seed.settings.homeQuotes);db=next;persist();setTheme();render();alert("匯入完成：藏書篇章："+(db.books||[]).filter(b=>!b.cpDatabase).length+"本書籍、"+(db.articles||[]).filter(a=>(db.books||[]).some(b=>!b.cpDatabase&&b.id===a.bookId)).length+"篇文章，命運交織："+(db.books||[]).filter(b=>b.cpDatabase).length+"組CP、"+(db.articles||[]).filter(a=>(db.books||[]).some(b=>b.cpDatabase&&b.id===(a.cpId||a.bookId))).length+"篇文章，角色織譜："+(db.encyclopediaEntries||[]).length+"個角色、"+(db.articles||[]).filter(a=>!!(a.characterprofileId||a.encyclopediaEntryId)).length+"篇文章，百業織錄："+(db.worlds||[]).filter(w=>w.kind==="organization").length+"個百業、"+(db.articles||[]).filter(a=>!a.bookId&&!a.cpId&&!a.roleId&&!!articleWorldId(a)&&(db.worlds||[]).some(w=>w.kind==="organization"&&w.id===articleWorldId(a))).length+"篇文章，世界織卷："+(db.worlds||[]).filter(w=>w.kind!=="organization").length+"個世界、"+(db.articles||[]).filter(a=>!a.bookId&&!a.cpId&&!a.roleId&&!!articleWorldId(a)&&(db.worlds||[]).some(w=>w.kind!=="organization"&&w.id===articleWorldId(a))).length+"篇文章，圖片圖庫："+(db.galleryItems||[]).length+"張圖片，零碎殘篇："+(db.inspirations||[]).length+"篇殘片，名句收藏："+(db.quotes||[]).length+"句名句，調色工坊："+((db.settings||{}).swatches||[]).length+"個色票")}catch(err){alert('匯入失敗：'+(err.message||'資料無法寫入'))}},'確認匯入')}catch(err){$('#importSummary').textContent='匯入失敗：檔案不是有效的織寫世界 JSON 備份。';alert('備份檔格式不正確，既有資料未變更。')}finally{e.target.value=''}};
 }
 function download(name,data,type){let blob=new Blob([data],{type}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}

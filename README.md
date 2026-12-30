@@ -8,7 +8,7 @@
 
 1. 把這個倉庫複製（Fork）到自己的 GitHub 帳號，開啟 Pages（Settings → Pages → main 分支根目錄）。
 2. 打開自己的網站網址就能編輯使用，資料先存在自己裝置的瀏覽器裡。
-3. 要線上儲存與上傳圖片：到 GitHub 建立細粒度權杖，Repository access 只選自己複製的那個倉庫，Contents 選 Read and write；再到網站偏好設定「GitHub 同步」貼上權杖按「連接並載入」。
+3. 要線上儲存與上傳圖片：到 GitHub 建立細粒度權杖，Repository access 只選自己複製的那個倉庫，Contents 選 Read and write；再到網站菜單「資料同步」頁面貼上權杖按「連接並載入」。
 4. 連接後編輯保存會自動寫入同倉庫 `data.json`；凡是填寫圖片網址的地方旁邊都有「上傳圖片」按鈕，選好的圖片會上傳到同倉庫 `images/` 資料夾，網站資料只記圖片網址。
 5. 字體上傳後存同倉庫 `fonts/` 資料夾，換裝置連接後自動下載選用。
 
