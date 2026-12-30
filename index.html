@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="356a4f99f5d2">
+<meta name="wyw-build" content="3eff93123e32">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5086,9 +5086,9 @@ function syncSectionHTML(){
  +'<p class="wyw-note">權杖建立方式：到 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 細粒度權杖頁面</a>，'
  +'Repository access 只選 <b>這個網站所在的倉庫</b>一個，'
  +'Permissions 的 Contents 選 Read and write。權杖只存在這台裝置的瀏覽器，不會寫進網站程式或資料。</p>'
- +'<h3>全部同步到 B</h3><p class="wyw-note">內容會全部同步到 B 公開瀏覽網站，不用選擇分類，也不用手動發布。'
- +'在 A 編輯保存後，會自動先寫入倉庫，再自動更新 B：藏書篇章、命運交織、角色織譜、百業織錄、世界織卷、零碎殘篇、名句收藏全部同步。'
- +'個人資料、主頁詩句、圖片圖庫、調色工坊依 B 的顯示規則，不會進公開資料。</p>'
+ +'<h3>單一倉庫保存</h3><p class="wyw-note">網站、資料與圖片都在同一個倉庫：編輯保存後自動寫入同倉庫 data.json，不用手動發布。'
+ +'凡是填寫圖片網址的地方旁邊都有「上傳圖片」按鈕，選好的圖片會上傳到同倉庫 images 資料夾，網站資料只記圖片網址；也可以繼續貼外部圖片網址。上傳的字體存同倉庫 fonts 資料夾。換裝置時在新裝置貼上同一權杖連接，就能載入同一份資料。'
+ +'注意：倉庫公開時 data.json 與 images 裡的內容別人也看得到。</p>'
  +'<p class="wyw-note">上傳的字體檔會同步到倉庫的 fonts 資料夾，字體清單也一起同步，'
  +'兩台裝置開啟 A 都能選用同一份字體；選用時這台裝置還沒有字體檔會自動下載並存在這台裝置，'
  +'之後直接使用。刪除字體也會同步刪除。字體不進 B 公開資料，B 的字體仍只存該裝置。</p>'
@@ -6463,7 +6463,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='356a4f99f5d2';
+var BUILD_STAMP='3eff93123e32';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
