@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="d9d44ae47ce9">
+<meta name="wyw-build" content="369146e46db8">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -135,7 +135,7 @@ html.welcome-mode::-webkit-scrollbar,html.welcome-mode body::-webkit-scrollbar{d
 .role-detail-card{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:22px;margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;align-items:start}
 .role-detail-image img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px}.role-detail-image-empty{min-height:150px;display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--muted);font-size:13px}
 .role-detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.role-detail-field{padding:10px 12px;border-radius:10px;background:var(--soft);min-width:0}.role-detail-field span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.role-detail-field strong{font-weight:600;overflow-wrap:anywhere}
-.role-detail-editor{margin-top:18px}.role-detail-edit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}.role-detail-edit-heading h2{margin:0}.role-detail-edit-row{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(150px,1.2fr) auto;gap:9px;align-items:center;margin:9px 0}.role-detail-row-actions{display:flex;gap:5px}.role-detail-row-actions button{min-width:34px;padding:7px}.inspiration-detail{max-width:920px;margin-inline:auto;padding:clamp(18px,4vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--surface)}.inspiration-detail h1{margin:10px 0 8px}.inspiration-detail-content{margin:28px 0;line-height:1.9;overflow-wrap:anywhere}.inspiration-detail-content img{max-width:100%;height:auto;display:block;margin:16px auto}.inspiration-detail-actions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:18px}
+.role-detail-editor{margin-top:18px}.role-detail-edit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}.role-detail-edit-heading h2{margin:0}.role-detail-edit-row{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(150px,1.2fr) auto;gap:9px;align-items:center;margin:9px 0}.role-detail-row-actions{display:flex;gap:5px}.role-detail-row-actions button{min-width:34px;padding:7px}.inspiration-detail{max-width:920px;margin-inline:auto;padding:clamp(18px,4vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--surface)}.inspiration-detail h1{margin:10px 0 8px}.inspiration-detail-content{margin:28px 0;line-height:1.9;overflow-wrap:anywhere}.inspiration-detail-content img{max-width:100%;height:auto;display:block;margin:16px auto}.inspiration-detail-actions{justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:650px){.role-detail-card{grid-template-columns:1fr}.role-detail-image img{max-height:340px;object-fit:contain}.role-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.role-detail-edit-row{grid-template-columns:1fr 1fr}.role-detail-row-actions{grid-column:1/-1;justify-content:flex-end}.inspiration-detail{padding:16px}}
 
 /* v9.3 character profile layout and paired Markdown reference */
@@ -412,7 +412,7 @@ html.welcome-mode::-webkit-scrollbar,html.welcome-mode body::-webkit-scrollbar{d
 .role-detail-modal-back{overflow-y:auto}
 @media(max-width:650px){.role-detail-modal{max-height:94vh;padding:15px}.role-detail-modal .role-detail-editor-layout{grid-template-columns:minmax(0,1fr)}}
 
-.inspiration-modal-back{overflow-y:auto;align-items:flex-start;padding:clamp(12px,3vh,28px)}
+.inspiration-modal-back{overflow-y:auto;align-items:center;padding:clamp(12px,3vh,28px)}
 .inspiration-modal{width:min(900px,100%);max-height:94vh;padding:clamp(16px,3vw,26px)}
 .inspiration-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .inspiration-modal-heading h3{margin:0;font:23px Georgia,"Noto Serif TC",serif}
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='d9d44ae47ce9';
+var BUILD_STAMP='369146e46db8';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -9289,7 +9289,7 @@ function openInspirationModal(title,content){
 }
 function renderInspirationDetail(item){
  const tags=splitInspirationTags(item.tags||'');
- const modal=openInspirationModal(item.title||'未命名靈感',`<article class="inspiration-detail"><div class="eyebrow">INSPIRATION NOTE</div><div class="meta">${esc(item.updated||item.created||'')}</div>${tags.length?`<div class="note-tags">${tags.map(t=>`<span class="note-tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="inspiration-detail-content markdown-body">${markdown(item.content||'')}</div><div class="actions inspiration-detail-actions"><button type="button" id="editInspiration">編輯靈感</button><button type="button" class="danger" id="deleteInspiration">刪除靈感</button></div></article>`);
+ const modal=openInspirationModal(item.title||'未命名靈感',`<article class="inspiration-detail"><div class="eyebrow">INSPIRATION NOTE</div><div class="meta">${esc(item.updated||item.created||'')}</div>${tags.length?`<div class="note-tags">${tags.map(t=>`<span class="note-tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="inspiration-detail-content markdown-body">${markdown(item.content||'')}</div><div class="actions inspiration-detail-actions"><button type="button" class="danger" id="deleteInspiration">刪除靈感</button><button type="button" id="editInspiration">編輯靈感</button></div></article>`);
  modal.content.querySelector('#editInspiration').onclick=()=>{modal.close();renderInspirationEditor(item)};
  modal.content.querySelector('#deleteInspiration').onclick=()=>showConfirmDialog('確認刪除靈感',`確定要將靈感「${item.title||'未命名靈感'}」移至回收桶嗎？`,()=>{pushTrash('inspiration',item);db.inspirations=(db.inspirations||[]).filter(x=>x.id!==item.id);persist();modal.close();renderInspirations($('#view'))});
 }
