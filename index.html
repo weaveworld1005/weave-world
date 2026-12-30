@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="cfb69df18a54">
+<meta name="wyw-build" content="00ed6fc4da62">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -4277,8 +4277,9 @@ function normalizedReadingGroups(settings){
  settings=settings||{};
  var top={interfaceFontSize:settings.interfaceFontSize,fontSize:settings.fontSize,lineHeight:settings.lineHeight};
  var by=settings.readingByDevice||{};
- // 舊版只有一組單值：遷移為手機/電腦兩組相同初始值，之後各自調整互不影響
- return {mobile:readingGroup(by.mobile,top),desktop:readingGroup(by.desktop,top)};
+ // 手機默認：介面15、文章15、行距1.5（造物主 2026-12-30 指定，正式版與測試A版）；
+ // 已存過手機組的照存的，電腦組維持原默認與遷移方式
+ return {mobile:readingGroup(by.mobile,{interfaceFontSize:15,fontSize:15,lineHeight:1.5}),desktop:readingGroup(by.desktop,top)};
 }
 function applyReadingForDevice(db){
  if(!db||typeof db!=='object')return db;
@@ -6463,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='cfb69df18a54';
+var BUILD_STAMP='00ed6fc4da62';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
