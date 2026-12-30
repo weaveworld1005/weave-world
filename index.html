@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="0f99de999f68">
+<meta name="wyw-build" content="97f9007c9ce2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5594,7 +5594,7 @@ html body .article-privacy-group input{flex:1 1 auto;min-width:0;width:auto;box-
 /* 網站內部視窗（取代瀏覽器原生 alert/prompt，造物主 2026-12-28 指定）：
    置中小卡＋遮罩，樣式比照文章密碼解鎖視窗；獨立一層疊在編輯視窗
    上面，關閉後底下的編輯表單原樣保留（舊 showNotice 會蓋掉表單內容）。 */
-#wywNativeDialog{position:fixed;inset:0;z-index:10003;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,24,18,.45);box-sizing:border-box}
+#wywNativeDialog{position:fixed;inset:0;z-index:30002;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,24,18,.45);box-sizing:border-box}
 #wywNativeDialog .wyw-native-card{width:min(380px,100%);box-sizing:border-box;padding:24px 22px 20px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--surface2,#f7f2e9);color:var(--ink,#333);box-shadow:0 18px 48px rgba(40,30,20,.28)}
 #wywNativeDialog .wyw-native-text{margin:0;font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
 #wywNativeDialog input{width:100%;box-sizing:border-box;margin-top:14px;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:8px;background:transparent;color:inherit;font:inherit}
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='0f99de999f68';
+var BUILD_STAMP='97f9007c9ce2';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
