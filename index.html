@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="0c4493e9011d">
+<meta name="wyw-build" content="4b948ca57302">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6449,7 +6449,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='0c4493e9011d';
+var BUILD_STAMP='4b948ca57302';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6722,6 +6722,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <style id="wyw-formal-sync-page-style">
 .wyw-datasync-note{color:var(--muted,#777);font-size:13px;line-height:1.7;margin:10px 0}
+#wywDataSyncHost{margin-top:32px}
 </style>
 <script id="wyw-formal-data-sync-page">
 function renderDataSync(v){
