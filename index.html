@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="d155f03baa1a">
+<meta name="wyw-build" content="5d0aa4ecf991">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6461,7 +6461,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='d155f03baa1a';
+var BUILD_STAMP='5d0aa4ecf991';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7335,7 +7335,7 @@ function openEntryWorldTags(entry){
 function renderEncyclopediaList(host){
  const allEntries=[...(db.encyclopediaEntries||[])];
  const sortMode=['manual','oldest','newest','name'].includes(db.settings?.charListSort)?db.settings.charListSort:'manual';
- host.innerHTML=header('DATABASE / CHARACTERS','角色織譜','他 / 她 / 牠 / 祂 / 它們皆因你而誕生，但命運並未偏袒過這些存在，而是賜予考驗。',`<div class="section-head"><h2>我的角色</h2><div class="actions"><button id="orderEncyclopedia">編輯順序</button><button class="primary" id="addEncyclopediaEntry">＋ 新增顏色</button></div></div>`)+
+ host.innerHTML=header('DATABASE / CHARACTERS','角色織譜','他 / 她 / 牠 / 祂 / 它們皆因你而誕生，但命運並未偏袒過這些存在，而是賜予考驗。',`<div class="section-head"><h2>我的角色</h2><div class="actions"><button id="orderEncyclopedia">編輯順序</button><button class="primary" id="addEncyclopediaEntry">＋ 新增角色</button></div></div>`)+
  `<div class="gallery-toolbar inspiration-toolbar"><div class="field"><input id="encyclopediaSearch" type="search" placeholder="搜尋角色名稱、別名…" aria-label="搜尋角色名稱、別名"></div><div class="field"><select id="encyclopediaSort" aria-label="角色排序" data-no-unsaved-guard="true"><option value="manual"${sortMode==='manual'?' selected':''}>手動排序</option><option value="oldest"${sortMode==='oldest'?' selected':''}>最早上傳</option><option value="newest"${sortMode==='newest'?' selected':''}>最新上傳</option><option value="name"${sortMode==='name'?' selected':''}>名稱排序</option></select></div></div><div class="field" style="margin:0 0 14px"><select id="encyclopediaWorldFilter" aria-label="依世界觀篩選角色" data-no-unsaved-guard="true"></select></div><div class="encyclopedia-card-grid" id="encyclopediaCards"></div>`;
  const search=host.querySelector('#encyclopediaSearch'),sort=host.querySelector('#encyclopediaSort'),cards=host.querySelector('#encyclopediaCards'),worldFilter=host.querySelector('#encyclopediaWorldFilter');
  const taggedWorlds=(db.worlds||[]).filter(w=>w.kind!=='organization'&&allEntries.some(e=>Array.isArray(e.worldIds)&&e.worldIds.includes(w.id))).sort((a,b)=>(a.order||0)-(b.order||0));
@@ -10930,7 +10930,7 @@ function renderWorldRelatedChars(w){
   const profession=String(reg.profession||'').trim();
   return `<div class="wrel-char-card${editMode?' wrel-char-card-editing':''}" data-wrel-reg="${esc(reg.id)}"><div class="wrel-char-image${entry.custom?'':' wrel-clickable'}" data-wrel-open="${esc(entry.id)}">${img?`<img src="${esc(img)}" alt="">`:(typeof defaultAvatarMarkup==='function'?defaultAvatarMarkup():relFirstChar(entry.name))}</div><div class="wrel-char-copy"><div class="wrel-char-name${entry.custom?'':' wrel-clickable'}" data-wrel-open="${esc(entry.id)}">${esc(reg.displayName||entry.name||'未命名角色')}</div>${profession?`<div class="small-note wrel-char-profession">${esc(profession).replace(/\n/g,'<br>')}</div>`:''}</div></div>`;
  };
- host.innerHTML=`<div class="rel-frame"><div class="rel-head"><div class="rel-head-titles"><h2>${esc(relatedCharsTitle(w))}</h2><div class="rel-count">${w.kind==='organization'?'這個'+esc(relatedCharsUnitWord(w))+'的':'這個世界的'} ${items.length} 位角色</div></div><button type="button" class="primary" id="wrelAddCharBtn">＋ 新增顏色</button></div>${items.length?`<div class="wrel-char-grid">${items.map(cardHtml).join('')}</div>`:`<div class="rel-hint">還沒有相關角色，點「新增角色」把這個${w.kind==='organization'?esc(relatedCharsUnitWord(w)):'世界'}的角色登入進來。</div>`}<div class="rel-frame-foot"><button type="button" id="wrelEditSectionBtn">編輯區域</button><button type="button" id="wrelEditCharModeBtn"${editMode?' class="primary"':''}>${editMode?'完成編輯':'編輯角色'}</button></div></div>`;
+ host.innerHTML=`<div class="rel-frame"><div class="rel-head"><div class="rel-head-titles"><h2>${esc(relatedCharsTitle(w))}</h2><div class="rel-count">${w.kind==='organization'?'這個'+esc(relatedCharsUnitWord(w))+'的':'這個世界的'} ${items.length} 位角色</div></div><button type="button" class="primary" id="wrelAddCharBtn">＋ 新增角色</button></div>${items.length?`<div class="wrel-char-grid">${items.map(cardHtml).join('')}</div>`:`<div class="rel-hint">還沒有相關角色，點「新增角色」把這個${w.kind==='organization'?esc(relatedCharsUnitWord(w)):'世界'}的角色登入進來。</div>`}<div class="rel-frame-foot"><button type="button" id="wrelEditSectionBtn">編輯區域</button><button type="button" id="wrelEditCharModeBtn"${editMode?' class="primary"':''}>${editMode?'完成編輯':'編輯角色'}</button></div></div>`;
  host.querySelector('#wrelAddCharBtn').onclick=()=>openWorldRelatedCharDialog(w,null);
  host.querySelector('#wrelEditSectionBtn').onclick=()=>openRelatedCharsTitleDialog(w);
  host.querySelector('#wrelEditCharModeBtn').onclick=()=>{wrelRelatedCharEditId=(wrelRelatedCharEditId===w.id)?null:w.id;renderWorldRelatedChars(w);};
