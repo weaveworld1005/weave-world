@@ -1,7 +1,7 @@
 {
-  "name": "織寫世界",
-  "short_name": "織寫世界",
-  "description": "WEAVE WORLD 編輯網站（A）",
+  "name": "WEAVE WORLD",
+  "short_name": "WEAVE WORLD",
+  "description": "WEAVE WORLD 正式版",
   "lang": "zh-Hant",
   "id": "./",
   "start_url": "./",
