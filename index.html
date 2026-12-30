@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="711f37b4af8b">
+<meta name="wyw-build" content="8c43b8aa7e12">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='711f37b4af8b';
+var BUILD_STAMP='8c43b8aa7e12';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6732,6 +6732,72 @@ function start(){
  if(title)new MutationObserver(check).observe(title,{childList:true,characterData:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+
+<script>
+(function(){
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function openRolePicker(select,onDone){
+ var items=[].map.call(select.options,function(o){
+  var entry=(window.db&&db.encyclopediaEntries||[]).find(function(x){return x.id===o.value;});
+  return{id:o.value,label:o.textContent,
+   sub:entry?(entry.alias||entry.aliases||entry.nickname||''):''};});
+ var overlay=document.createElement('div');
+ overlay.className='modal-back article-role-picker-back';
+ overlay.style.display='flex';overlay.style.zIndex='70';
+ overlay.innerHTML='<section class="modal article-role-picker" role="dialog" aria-modal="true"><h3>選擇角色</h3>'+
+  '<div class="field article-role-search-field"><input type="search" data-picker-search placeholder="搜尋角色名稱或別名…"></div>'+
+  '<div class="article-role-options" data-picker-list></div>'+
+  '<div class="actions"><button type="button" data-picker-done>完成</button></div></section>';
+ document.body.appendChild(overlay);
+ var list=overlay.querySelector('[data-picker-list]'),
+  search=overlay.querySelector('[data-picker-search]'),
+  picked=items.find(function(x){return x.id===select.value;})||items[0];
+ function close(){overlay.remove();}
+ overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+ overlay.querySelector('[data-picker-done]').onclick=function(){
+  close();if(picked)onDone(picked);};
+ function draw(){
+  var q=search.value.trim().toLowerCase();
+  var rows=items.filter(function(x,i){
+   return i===0||!q||(x.label+' '+x.sub).toLowerCase().indexOf(q)>=0;});
+  list.innerHTML=rows.map(function(x){
+   var first=items.indexOf(x)===0;
+   return '<label class="article-role-option"><span'+
+    (first?' class="article-role-option-top"':'')+'>'+esc(x.label)+
+    (x.sub?'<div class="muted" style="font-size:12px">'+esc(x.sub)+'</div>':'')+
+    '</span><input type="radio" name="cpRolePicker" style="align-self:center;margin:0" value="'+esc(x.id)+'"'+
+    (picked&&picked.id===x.id?' checked':'')+'></label>';}).join('');
+  list.querySelectorAll('input[type=radio]').forEach(function(r){
+   r.onchange=function(){
+    picked=items.find(function(x){return x.id===r.value;});};});
+ }
+ search.oninput=draw;draw();
+}
+function enhance(){
+ document.querySelectorAll('#modalFields select[name="leftRole"],#modalFields select[name="rightRole"]')
+ .forEach(function(select){
+  if(select.dataset.wywPicker)return;
+  select.dataset.wywPicker='1';select.style.display='none';
+  var btn=document.createElement('button');
+  btn.type='button';btn.style.cssText='width:100%;text-align:left';
+  select.parentNode.insertBefore(btn,select.nextSibling);
+  function draw(){
+   var o=select.options[select.selectedIndex];
+   btn.textContent=(o?o.textContent:'選擇角色')+'　›';}
+  btn.onclick=function(){
+   openRolePicker(select,function(x){
+    select.value=x.id;draw();
+    select.dispatchEvent(new Event('change',{bubbles:true}));});};
+  draw();
+  setTimeout(draw,300);
+ });
+}
+var host=document.getElementById('modalFields');
+if(host)new MutationObserver(enhance).observe(host,{childList:true,subtree:true});
+enhance();
 })();
 </script>
 
