@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="c3d42bd392af">
+<meta name="wyw-build" content="f28d0906e341">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='c3d42bd392af';
+var BUILD_STAMP='f28d0906e341';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -8303,7 +8303,7 @@ renderRelationshipSection(entry);
    suppDraw();
    suppSrc.addEventListener('input',suppRemember);
    const suppSetBar=()=>{const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),bar=$('#suppMobileQuickbar'),desk=$('#suppDesktopQuickbar');if(desk)desk.hidden=mobile;if(bar){bar.classList.toggle('is-visible',mobile);const vv=window.visualViewport,keyboard=!!(mobile&&vv&&vv.height<window.innerHeight*.82);bar.classList.toggle('keyboard-open',keyboard);bar.style.bottom=keyboard?Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px':'0px'}};
-   suppSetBar();window.addEventListener('resize',suppSetBar);window.visualViewport?.addEventListener('resize',suppSetBar);window.visualViewport?.addEventListener('scroll',suppSetBar);
+   suppSetBar();window.addEventListener('resize',suppSetBar);window.visualViewport?.addEventListener('resize',suppSetBar);window.;
    $$('#suppDesktopQuickbar [data-supp-qb],#suppMobileQuickbar [data-supp-qb]').forEach(btn=>btn.onclick=()=>{const act=btn.dataset.suppQb;if(act==='undo'||act==='redo'){suppSnapIdx=Math.max(0,Math.min(suppSnaps.length-1,suppSnapIdx+(act==='undo'?-1:1)));suppSrc.value=suppSnaps[suppSnapIdx];suppSrc.focus()}else if(act==='menu'){if(typeof encOpenMenu==='function')encOpenMenu()}else if(act==='settings'){if(typeof encOpenSettings==='function')encOpenSettings()}});
   }
 const hostEl=$('#encySupplementFields');if(!hostEl)return;hostEl.querySelectorAll('[data-supp-del]').forEach(b=>b.onclick=()=>b.closest('[data-supp-row]').remove());hostEl.querySelectorAll('[data-supp-up]').forEach(b=>b.onclick=()=>{const r=b.closest('[data-supp-row]');const prev=r.previousElementSibling;if(prev&&prev.dataset.suppRow)hostEl.insertBefore(r,prev)});hostEl.querySelectorAll('[data-supp-down]').forEach(b=>b.onclick=()=>{const r=b.closest('[data-supp-row]');const next=r.nextElementSibling;if(next&&next.dataset.suppRow)hostEl.insertBefore(next,r)});const addRow=(type)=>{const tmp=document.createElement('div');tmp.innerHTML=suppRowHtml({type,label:'',value:''});const row=tmp.firstElementChild;hostEl.insertBefore(row,hostEl.querySelector('.supp-add'));suppBind()};const ac=$('#suppAddCategory');if(ac)ac.onclick=()=>addRow('category');const af=$('#suppAddField');if(af)af.onclick=()=>addRow('field')};suppBind();
@@ -8364,7 +8364,7 @@ const hostEl=$('#encySupplementFields');if(!hostEl)return;hostEl.querySelectorAl
   $$('#encyDesktopQuickbar [data-ency-qb],#encyMobileQuickbar [data-ency-qb]').forEach(btn=>btn.onclick=()=>{const action=btn.dataset.encyQb;if(action==='menu')encOpenMenu();else if(action==='settings')encOpenSettings();else{const next=Math.max(0,Math.min(encSnapshots.length-1,encSnapshotIndex+(action==='undo'?-1:1)));if(next!==encSnapshotIndex){encSnapshotIndex=next;encSrc.value=encSnapshots[next]}}});
   encSrc.addEventListener('input',encRemember);
   const encSetQuickbar=()=>{const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),bar=$('#encyMobileQuickbar'),desktop=$('#encyDesktopQuickbar');if(desktop)desktop.hidden=mobile;if(bar){bar.classList.toggle('is-visible',mobile);const vv=window.visualViewport,keyboard=!!(mobile&&vv&&vv.height<window.innerHeight*.82);bar.classList.toggle('keyboard-open',keyboard);bar.style.bottom=keyboard?Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px':'0px'}};
-  encDrawQuickbar();encSetQuickbar();window.addEventListener('resize',encSetQuickbar);window.visualViewport?.addEventListener('resize',encSetQuickbar);window.visualViewport?.addEventListener('scroll',encSetQuickbar);
+  encDrawQuickbar();encSetQuickbar();window.addEventListener('resize',encSetQuickbar);window.visualViewport?.addEventListener('resize',encSetQuickbar);window.;
   $('#encyCancel').onclick=()=>{encyclopediaEditing=false;renderEncyclopediaEntry()};
   const saveEncyclopediaEntry=(stayEditing=false)=>{
    const name=$('#encyName').value.trim();if(!name){showNotice('角色名稱不能留白。');return false}
@@ -9081,7 +9081,7 @@ const setQuickbarVisibility=()=>{const mobile=/Android|iPhone|iPad|iPod/i.test(n
 
 const syncFab=()=>{if(!document.querySelector('#mobileTocFab')&&typeof renderArticleToc==='function')renderArticleToc();const fab=document.querySelector('#mobileTocFab');if(!fab)return;const qb=[...document.querySelectorAll('.mobile-quickbar,#encyMobileQuickbar,#suppMobileQuickbar')].find(x=>x.classList.contains('is-visible')||x.offsetParent);if(qb&&qb.classList.contains('is-visible')){fab.style.setProperty('bottom',(window.innerHeight-qb.getBoundingClientRect().top+10)+'px','important');fab.style.setProperty('z-index','9999','important')}else{fab.style.removeProperty('bottom')}};
 setInterval(syncFab,300);syncFab();
-[src,src2].forEach(el=>{if(!el)return;el.addEventListener('focus',()=>{setActiveSrc(el);clearTimeout(quickbarTimer);quickbarTimer=setTimeout(setQuickbarVisibility,160)});el.addEventListener('blur',()=>{clearTimeout(quickbarTimer);quickbarTimer=setTimeout(setQuickbarVisibility,120)})});window.visualViewport?.addEventListener('resize',setQuickbarVisibility);window.visualViewport?.addEventListener('scroll',setQuickbarVisibility);window.addEventListener('resize',setQuickbarVisibility);setQuickbarVisibility();
+[src,src2].forEach(el=>{if(!el)return;el.addEventListener('focus',()=>{setActiveSrc(el);clearTimeout(quickbarTimer);quickbarTimer=setTimeout(setQuickbarVisibility,160)});el.addEventListener('blur',()=>{clearTimeout(quickbarTimer);quickbarTimer=setTimeout(setQuickbarVisibility,120)})});window.visualViewport?.addEventListener('resize',setQuickbarVisibility);window.;window.addEventListener('resize',setQuickbarVisibility);setQuickbarVisibility();
 quickbar?.addEventListener('pointerdown',event=>{if(event.target.closest('button'))event.preventDefault()});
 $('#quickbarMenu').onclick=renderQuickbarSettings;$('#quickbarSettings').onclick=renderQuickbarEditor;$('#quickbarUndo').onclick=()=>restoreEditSnapshot(-1);$('#quickbarRedo').onclick=()=>restoreEditSnapshot(1);$('#desktopQuickbarMenu').onclick=renderQuickbarSettings;$('#desktopQuickbarSettings').onclick=renderQuickbarEditor;$('#desktopQuickbarUndo').onclick=()=>restoreEditSnapshot(-1);$('#desktopQuickbarRedo').onclick=()=>restoreEditSnapshot(1);drawQuickbar();setQuickbarVisibility();
 setReading(reading);

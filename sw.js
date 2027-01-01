@@ -1,8 +1,8 @@
-// WEAVE WORLD 離線快取（wyw-formal-v129）
+// WEAVE WORLD 離線快取（wyw-formal-v130）
 // 策略：頁面與 public-data.json 都是 network-first——有網路抓最新並更新快取，
 // 離線用上次快取。更新程式後重新整理就能拿到新版，不被舊快取卡住。
 // GitHub API 等跨網域請求不攔截、不快取。
-var CACHE = 'wyw-formal-v129';
+var CACHE = 'wyw-formal-v130';
 self.addEventListener('install', function (event) {
   self.skipWaiting();
   event.waitUntil(
