@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="3eb0739c3498">
+<meta name="wyw-build" content="039d895a244c">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='3eb0739c3498';
+var BUILD_STAMP='039d895a244c';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -9765,7 +9765,7 @@ function openInspirationModal(title,content){
 }
 function renderInspirationDetail(item){
  const tags=splitInspirationTags(item.tags||'');
- const modal=openInspirationModal('',`<article class="inspiration-detail"><div class="eyebrow" style="text-align:right">INSPIRATION NOTE</div><h3 style="margin:0 0 10px;font:23px Georgia,'Noto Serif TC',serif">${esc(item.title||'未命名靈感')}</h3><div class="meta">${esc(item.updated||item.created||'')}</div>${tags.length?`<div class="note-tags">${tags.map(t=>`<span class="note-tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="inspiration-detail-content markdown-body">${markdown(item.content||'')}</div><div class="actions inspiration-detail-actions"><button type="button" class="danger" id="deleteInspiration">刪除靈感</button><button type="button" id="editInspiration">編輯靈感</button></div></article>`);
+ const modal=openInspirationModal('',`<article class="inspiration-detail"><div class="eyebrow" style="text-align:right">INSPIRATION NOTE</div><h3 style="margin:0 0 10px;font:23px Georgia,'Noto Serif TC',serif">${esc(item.title||'未命名靈感')}</h3><div class="meta">${esc(item.updated||item.created||'')}</div><div class="inspiration-detail-content markdown-body" style="margin:18px 0 14px">${markdown(item.content||'')}</div>${tags.length?`<div style="border-top:1px solid var(--line);padding-top:12px"><div class="note-tags" style="margin:0">${tags.map(t=>`<span class="note-tag">${esc(t)}</span>`).join('')}</div></div>`:''}</article><div class="actions inspiration-detail-actions" style="border-top:none;padding:14px 4px 0"><button type="button" class="danger" id="deleteInspiration">刪除靈感</button><button type="button" id="editInspiration">編輯靈感</button></div>`);
  modal.content.querySelector('#editInspiration').onclick=()=>{modal.close();renderInspirationEditor(item)};
  modal.content.querySelector('#deleteInspiration').onclick=()=>showConfirmDialog('確認刪除靈感',`確定要將靈感「${item.title||'未命名靈感'}」移至回收桶嗎？`,()=>{pushTrash('inspiration',item);db.inspirations=(db.inspirations||[]).filter(x=>x.id!==item.id);persist();modal.close();renderInspirations($('#view'))});
 }
