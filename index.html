@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="c0f61dae94e3">
+<meta name="wyw-build" content="51c15e698df9">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='c0f61dae94e3';
+var BUILD_STAMP='51c15e698df9';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7428,7 +7428,7 @@ function level(m){return m<=0?0:m<10?1:m<30?2:m<60?3:4}
 var COLS=['rgba(160,130,90,.14)','rgba(160,130,90,.35)','rgba(160,130,90,.55)','rgba(160,130,90,.78)','var(--accent)'];
 function card(){
  var d=load();var today=new Date();today.setHours(0,0,0,0);
- var start=new Date(today);start.setDate(start.getDate()-363);
+ var start=new Date(today);start.setDate(start.getDate()-today.getDay()-52*7);
  start.setDate(start.getDate()-start.getDay());
  var cells='',months='',days=0,lastMonth=-1;
  for(var w=0;w<53;w++){
