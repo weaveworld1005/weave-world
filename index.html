@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="10c87f6ce230">
+<meta name="wyw-build" content="a550147fa880">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='10c87f6ce230';
+var BUILD_STAMP='a550147fa880';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7416,6 +7416,65 @@ var tries=0,timer=setInterval(function(){tries++;try{
 }catch(e){if(tries>100)clearInterval(timer);}},100);
 })();
 </script>
+<script>
+(function(){
+var KEY='wyw_footprint_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var data=load();if(!data[key(new Date())]){data[key(new Date())]=0;save(data)}
+setInterval(function(){if(document.visibilityState!=='visible')return;var d=load();var k=key(new Date());d[k]=(d[k]||0)+1;save(d);data=d;},60000);
+function level(m){return m<=0?0:m<10?1:m<30?2:m<60?3:4}
+var COLS=['rgba(160,130,90,.14)','rgba(160,130,90,.35)','rgba(160,130,90,.55)','rgba(160,130,90,.78)','var(--accent)'];
+function card(){
+ var d=load();var today=new Date();today.setHours(0,0,0,0);
+ var start=new Date(today);start.setDate(start.getDate()-363);
+ start.setDate(start.getDate()-start.getDay());
+ var cells='',months='',days=0,lastMonth=-1;
+ for(var w=0;w<53;w++){
+  var col='';
+  for(var i=0;i<7;i++){
+   var dt=new Date(start);dt.setDate(dt.getDate()+w*7+i);
+   if(dt>today){col+='<span style="width:11px;height:11px"></span>';continue}
+   var k=key(dt),m=d[k]||0;if(m>0)days++;
+   col+='<button type="button" data-foot="'+k+'" data-min="'+m+'" title="'+k+'" style="width:11px;height:11px;padding:0;border:none;border-radius:3px;background:'+COLS[level(m)]+';cursor:pointer"></button>';
+  }
+  cells+='<div style="display:flex;flex-direction:column;gap:3px">'+col+'</div>';
+  var md=new Date(start);md.setDate(md.getDate()+w*7);
+  months+='<span style="width:14px;text-align:center">'+(md.getMonth()!==lastMonth?(lastMonth=md.getMonth(),(md.getMonth()+1)+'月'):'')+'</span>';
+ }
+ var tk=key(today),tm=d[tk]||0;
+ return '<section class="card" id="wyw-footprint" style="margin-bottom:18px;padding:22px 24px">'+
+ '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 style="margin:0">織寫足跡</h2>'+
+ '<span class="muted">近一年 · 到訪 '+days+' 天</span></div>'+
+ '<div style="overflow-x:auto;margin-top:16px;padding-bottom:4px"><div style="display:flex;gap:3px;width:max-content">'+cells+'</div>'+
+ '<div class="muted" style="display:flex;gap:3px;width:max-content;font-size:12px;margin-top:6px">'+months+'</div></div>'+
+ '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px">'+
+ '<span id="wyw-foot-detail">'+tk+' · 相伴 '+(tm<1?'不足 1 分鐘':tm+' 分鐘')+'</span>'+
+ '<span class="muted" style="display:flex;align-items:center;gap:4px">少'+COLS.map(function(c){return '<span style="width:11px;height:11px;border-radius:3px;background:'+c+';display:inline-block"></span>'}).join('')+'多</span></div></section>';
+}
+function ensure(){
+ if(document.getElementById('wyw-footprint'))return;
+ var heads=document.querySelectorAll('h1,h2');
+ for(var i=0;i<heads.length;i++){
+  if(heads[i].textContent.trim()==='創作軌跡'){
+   var wrap=heads[i].closest('section,div');
+   var host=wrap&&wrap.parentNode;
+   if(host){var div=document.createElement('div');div.innerHTML=card();host.insertBefore(div.firstChild,wrap);return}
+  }
+ }
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-foot]');if(!b)return;
+ var el=document.getElementById('wyw-foot-detail');if(!el)return;
+ var m=Number(b.getAttribute('data-min'))||0;
+ el.textContent=b.getAttribute('data-foot')+' · 相伴 '+(m<1?'不足 1 分鐘':m+' 分鐘');
+});
+new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true});
+ensure();
+})();
+</script>
+
 <script>
 const KEY='wyw_reimagined_v1';
 const seed={books:[],worlds:[],roles:[],articles:[],folders:[],links:[],inspirations:[],quotes:[],trash:[],wordHistory:{},settings:{
