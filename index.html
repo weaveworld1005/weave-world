@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="d3a10a39ac3a">
+<meta name="wyw-build" content="84f28ec3b744">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='d3a10a39ac3a';
+var BUILD_STAMP='84f28ec3b744';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6905,7 +6905,7 @@ function rowHtml(t){
  if(t.priority)parts.push('<span class="'+(t.priority==='P1'?'wyw-todo-p1':t.priority==='P2'?'wyw-todo-p2':'')+'">'+esc(t.priority)+'</span>');
  var due=dueText(t);
  if(due)parts.push('<span class="wyw-todo-over">'+esc(due)+'</span>');
- if(link)parts.push('<span class="wyw-todo-linkname" aria-label="有關聯"><span style="display:inline-flex;align-items:center;vertical-align:middle;color:inherit">✒</span></span>');
+ if(link)parts.push('<span class="wyw-todo-linkname" aria-label="有關聯"><span style="display:inline-flex;align-items:center;vertical-align:middle;color:inherit;transform:translateY(-2px)">✒</span></span>');
  return '<div class="wyw-todo-row" data-todo-open="'+esc(t.id)+'" style="cursor:pointer">'+
   '<button type="button" class="wyw-todo-check'+(t.done?' done':'')+'" data-todo-toggle="'+esc(t.id)+'" aria-label="'+(t.done?'標記未完成':'標記完成')+'">'+(t.done?'✓':'')+'</button>'+
   '<div style="min-width:0">'+
@@ -6973,7 +6973,7 @@ function renderView(v,t){
   '<span class="note-tag">'+(t.done?'已完成':'未完成')+'</span></div>'+
   (t.note?'<div class="inspiration-detail-content" style="white-space:pre-wrap">'+esc(t.note)+'</div>':'')+
   (link?'<button type="button" data-view-link style="display:block;width:100%;text-align:left;margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;cursor:pointer;font:inherit">'+
-   '<div style="font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;line-height:1;color:inherit">✒</span><span style="overflow:hidden;text-overflow:ellipsis">'+esc(link.replace(/^✒\s*/,''))+'</span></div>'+
+   '<div style="font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;line-height:1;color:inherit;transform:translateY(-2px)">✒</span><span style="overflow:hidden;text-overflow:ellipsis">'+esc(link.replace(/^✒\s*/,''))+'</span></div>'+
    ((linkContent(t)?'<div style="color:var(--muted);font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(linkContent(t))+'</div>':'')+'</button>'):'')+
   '<div class="actions inspiration-detail-actions">'+
   '<button type="button" class="danger" data-view-delete>刪除待辦</button>'+
