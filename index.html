@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="a550147fa880">
+<meta name="wyw-build" content="f5a611ec86af">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='a550147fa880';
+var BUILD_STAMP='f5a611ec86af';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7444,7 +7444,7 @@ function card(){
   months+='<span style="width:14px;text-align:center">'+(md.getMonth()!==lastMonth?(lastMonth=md.getMonth(),(md.getMonth()+1)+'月'):'')+'</span>';
  }
  var tk=key(today),tm=d[tk]||0;
- return '<section class="card" id="wyw-footprint" style="margin-bottom:18px;padding:22px 24px">'+
+ return '<section class="stats-chart-card" id="wyw-footprint" style="margin-top:18px">'+
  '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 style="margin:0">織寫足跡</h2>'+
  '<span class="muted">近一年 · 到訪 '+days+' 天</span></div>'+
  '<div style="overflow-x:auto;margin-top:16px;padding-bottom:4px"><div style="display:flex;gap:3px;width:max-content">'+cells+'</div>'+
@@ -7455,14 +7455,8 @@ function card(){
 }
 function ensure(){
  if(document.getElementById('wyw-footprint'))return;
- var heads=document.querySelectorAll('h1,h2');
- for(var i=0;i<heads.length;i++){
-  if(heads[i].textContent.trim()==='創作軌跡'){
-   var wrap=heads[i].closest('section,div');
-   var host=wrap&&wrap.parentNode;
-   if(host){var div=document.createElement('div');div.innerHTML=card();host.insertBefore(div.firstChild,wrap);return}
-  }
- }
+ var chart=document.querySelector('.stats-chart-card');
+ if(chart&&chart.parentNode){var div=document.createElement('div');div.innerHTML=card();chart.parentNode.insertBefore(div.firstChild,chart.nextSibling);return}
 }
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-foot]');if(!b)return;
