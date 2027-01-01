@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="022a1e17be51">
+<meta name="wyw-build" content="f74a46dc4d63">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='022a1e17be51';
+var BUILD_STAMP='f74a46dc4d63';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7263,7 +7263,45 @@ else start();
 window.__wywFormalUpload={owner:OWNER,repo:REPO,uploadImage:uploadImage,fileToDataUrl:fileToDataUrl,isImageUrlInput:isImageUrlInput,scan:scan};
 })();
 </script>
-
+<script>
+(function(){
+'use strict';
+var MARK='wyw_formal_test_content_v1';
+try{if(localStorage.getItem(MARK))return;}catch(e){return;}
+var tries=0;
+var timer=setInterval(function(){
+ tries++;
+ try{
+  if(typeof db==='undefined'||typeof persist!=='function')return;
+  var token='';try{token=localStorage.getItem('wyw_github_token_v1')||'';}catch(e){}
+  var sync=window.__wywSync;
+  if(token&&sync&&sync.state&&!sync.state.loaded){
+   if(sync.state.loadError||sync.state.pendingChoice||tries>100)clearInterval(timer);
+   return;
+  }
+  clearInterval(timer);
+  if(!Array.isArray(db.inspirations))db.inspirations=[];
+  if(!Array.isArray(db.quotes))db.quotes=[];
+  var now=new Date().toISOString(),changed=false;
+  if(!db.inspirations.length){
+   db.inspirations.push({id:'demo-inspiration',title:'測試靈感',content:'這是一則測試靈感，用來確認零碎殘篇可以正常顯示。',tags:'',created:now,updated:now});
+   changed=true;
+  }
+  if(!db.quotes.length){
+   db.quotes.push({id:'demo-quote',chinese:'這是一則測試名句，用來確認名句收藏可以正常顯示。',foreign:'',language:'',note:'',customLanguage:'',created:now,updated:now});
+   changed=true;
+  }
+  try{localStorage.setItem(MARK,'1');}catch(e){}
+  if(changed){
+   persist();
+   if(typeof render==='function')render();
+  }
+ }catch(e){
+  if(tries>100)clearInterval(timer);
+ }
+},100);
+})();
+</script>
 <script>
 const KEY='wyw_reimagined_v1';
 const seed={books:[],worlds:[],roles:[],articles:[],folders:[],links:[],inspirations:[],quotes:[],trash:[],wordHistory:{},settings:{
