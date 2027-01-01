@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="f5a611ec86af">
+<meta name="wyw-build" content="c0f61dae94e3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='f5a611ec86af';
+var BUILD_STAMP='c0f61dae94e3';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7435,20 +7435,20 @@ function card(){
   var col='';
   for(var i=0;i<7;i++){
    var dt=new Date(start);dt.setDate(dt.getDate()+w*7+i);
-   if(dt>today){col+='<span style="width:11px;height:11px"></span>';continue}
+   if(dt>today){col+='<span style="width:100%;aspect-ratio:1"></span>';continue}
    var k=key(dt),m=d[k]||0;if(m>0)days++;
-   col+='<button type="button" data-foot="'+k+'" data-min="'+m+'" title="'+k+'" style="width:11px;height:11px;padding:0;border:none;border-radius:3px;background:'+COLS[level(m)]+';cursor:pointer"></button>';
+   col+='<button type="button" data-foot="'+k+'" data-min="'+m+'" title="'+k+'" style="width:100%;aspect-ratio:1;padding:0;border:none;border-radius:3px;background:'+COLS[level(m)]+';cursor:pointer"></button>';
   }
-  cells+='<div style="display:flex;flex-direction:column;gap:3px">'+col+'</div>';
+  cells+='<div style="display:flex;flex-direction:column;gap:3px;flex:1">'+col+'</div>';
   var md=new Date(start);md.setDate(md.getDate()+w*7);
-  months+='<span style="width:14px;text-align:center">'+(md.getMonth()!==lastMonth?(lastMonth=md.getMonth(),(md.getMonth()+1)+'月'):'')+'</span>';
+  months+='<span style="flex:1;text-align:left;white-space:nowrap">'+(md.getMonth()!==lastMonth?(lastMonth=md.getMonth(),(md.getMonth()===0?md.getFullYear()+'年1月':(md.getMonth()+1)+'月')):'')+'</span>';
  }
  var tk=key(today),tm=d[tk]||0;
  return '<section class="stats-chart-card" id="wyw-footprint" style="margin-top:18px">'+
  '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 style="margin:0">織寫足跡</h2>'+
  '<span class="muted">近一年 · 到訪 '+days+' 天</span></div>'+
- '<div style="overflow-x:auto;margin-top:16px;padding-bottom:4px"><div style="display:flex;gap:3px;width:max-content">'+cells+'</div>'+
- '<div class="muted" style="display:flex;gap:3px;width:max-content;font-size:12px;margin-top:6px">'+months+'</div></div>'+
+ '<div style="margin-top:16px"><div style="display:flex;gap:3px;width:100%">'+cells+'</div>'+
+ '<div class="muted" style="display:flex;gap:3px;width:100%;font-size:12px;margin-top:6px">'+months+'</div></div>'+
  '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px">'+
  '<span id="wyw-foot-detail">'+tk+' · 相伴 '+(tm<1?'不足 1 分鐘':tm+' 分鐘')+'</span>'+
  '<span class="muted" style="display:flex;align-items:center;gap:4px">少'+COLS.map(function(c){return '<span style="width:11px;height:11px;border-radius:3px;background:'+c+';display:inline-block"></span>'}).join('')+'多</span></div></section>';
