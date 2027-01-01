@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="e82cdfb772e4">
+<meta name="wyw-build" content="ffb90db326f5">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='e82cdfb772e4';
+var BUILD_STAMP='ffb90db326f5';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6904,7 +6904,7 @@ function rowHtml(t){
  var parts=[];
  var due=dueText(t);
  if(due)parts.push('<span class="wyw-todo-over">'+esc(due)+'</span>');
- if(link)parts.push('<span class="wyw-todo-linkname" aria-label="有關聯"><span style="display:inline-flex;align-items:center;vertical-align:middle;color:inherit;transform:translateY(-2px)">✒</span></span>');
+ if(link)parts.push('<span class="wyw-todo-linkname"><span style="display:inline-flex;align-items:center;vertical-align:middle;color:inherit;transform:translateY(-2px)">✒</span> '+esc(link.replace(/^✒\s*/,''))+'</span>');
  return '<div class="wyw-todo-row" data-todo-open="'+esc(t.id)+'" style="cursor:pointer">'+
   '<button type="button" class="wyw-todo-check'+(t.done?' done':'')+'" style="'+(t.priority==='P1'?'border-color:#c83c3c':t.priority==='P2'?'border-color:#e68228':t.priority==='P3'?'border-color:#d7a528':'')+'" data-todo-toggle="'+esc(t.id)+'" aria-label="'+(t.done?'標記未完成':'標記完成')+'">'+(t.done?'✓':'')+'</button>'+
   '<div style="min-width:0">'+
