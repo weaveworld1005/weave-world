@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="f2ee0aafbb6d">
+<meta name="wyw-build" content="8de20ae2bdd2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5320,7 +5320,7 @@ new MutationObserver(enhance).observe(document.body,
  {childList:true,subtree:true});
 })();
 </script>
-<style id="wyw-mobile-menu-cover">@media(max-width:900px){.sidebar{z-index:9100!important}.sidebar-backdrop{z-index:9000!important}}</style>
+<style id="wyw-mobile-menu-cover">@media(max-width:900px){.sidebar{z-index:9100!important}.sidebar-backdrop{z-index:9000!important}body:has(.sidebar.open) .topbar{z-index:1!important}}</style>
 <style id="wyw-common-style">
 /* 鎖圖示照造物主 2026-12-29 參考圖的粗線鎖：去背透明底、
    stroke=currentColor，顏色用主題 --accent，換主題自動變色。
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='f2ee0aafbb6d';
+var BUILD_STAMP='8de20ae2bdd2';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
