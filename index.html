@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="9255cd35bd38">
+<meta name="wyw-build" content="d30fa3903bba">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='9255cd35bd38';
+var BUILD_STAMP='d30fa3903bba';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7465,6 +7465,23 @@ document.addEventListener('click',function(e){
 });
 new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true});
 ensure();
+})();
+</script>
+
+<script>
+(function(){
+if(localStorage.getItem('wyw_formal_article_date_v1'))return;
+var tries=0;
+function run(){
+ tries++;
+ if(typeof db==='undefined'||!db||!Array.isArray(db.articles)||typeof persist!=='function'){if(tries<80)setTimeout(run,500);return}
+ if(localStorage.getItem('wyw_github_token_v1')&&typeof githubSyncState!=='undefined'&&githubSyncState!=='ready'&&githubSyncState!=='idle'){if(tries<80)setTimeout(run,500);return}
+ var now=new Date();var label=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' '+now.toLocaleTimeString('zh-TW',{hour:'numeric',minute:'2-digit'});
+ db.articles.forEach(function(a){a.updated=label;if(!a.created)a.created=label});
+ localStorage.setItem('wyw_formal_article_date_v1','1');persist();
+ if(typeof render==='function')render();
+}
+setTimeout(run,800);
 })();
 </script>
 
