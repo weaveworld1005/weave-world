@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="f74a46dc4d63">
+<meta name="wyw-build" content="1c526d22cc8f">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -733,7 +733,7 @@ html.welcome-mode::-webkit-scrollbar,html.welcome-mode body::-webkit-scrollbar{d
 
 
 /* v101：世界、書籍與百業瀏覽詳細資料版面 */
-.catalog-browse-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0}
+.catalog-browse-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0}.catalog-browse-detail.no-custom{grid-template-columns:minmax(0,560px);justify-content:center}.catalog-browse-detail.no-custom .catalog-browse-image{justify-content:center}@media(max-width:650px){.catalog-browse-detail.has-custom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}}.book-custom-switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.book-custom-switch-row span{font-size:16px;font-weight:600}.book-custom-switch{appearance:none;-webkit-appearance:none;width:52px;height:30px;margin:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.book-custom-switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:.2s}.book-custom-switch:checked{background:var(--accent);border-color:var(--accent)}.book-custom-switch:checked::after{left:25px;background:#fff}
 .catalog-browse-image{min-width:0;width:100%;display:flex;align-items:flex-start;justify-content:center}
 .catalog-browse-image img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;border-radius:12px}
 .catalog-browse-image-empty{width:100%;min-height:150px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;background:var(--surface);color:var(--muted)}
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='f74a46dc4d63';
+var BUILD_STAMP='1c526d22cc8f';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -8666,7 +8666,7 @@ if(!isCP){const bookDetailButton=$('#openBookDetails');if(bookDetailButton){book
 if(isCP){const editPair=$('#editPairing');if(editPair){const openPair=()=>editPairingInfo(b);editPair.onclick=openPair;editPair.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPair()}}}}
 $('#newFolder').onclick=()=>showModal('新增資料夾',[['name','資料夾名稱','text']],d=>{db.folders.push({id:id(),[ownerField]:b.id,name:d.name,order:db.folders.filter(x=>x[ownerField]===b.id).length,created:now(),updated:now()});persist();renderBook()});
 $$('[data-new-in-folder]').forEach(x=>x.onclick=e=>{e.preventDefault();e.stopPropagation();createBookArticle(b.id,x.dataset.newInFolder,isCP)});
-$('#renameBook').onclick=()=>showModal(isCP?'編輯CP資訊':'編輯書籍資訊',isCP?[['name','CP名稱','text'],['image','CP名片圖片網址','url']]:[['name','書籍名稱','text'],['desc','書籍簡介','textarea']],d=>{if(isCP){const img=String(d.image||'').trim();if(img&&!/^(https?:\/\/|data:image\/)/i.test(img)){alert('CP名片請填圖片網址，或用「上傳圖片」選圖。');d.image=b.image||''}else d.image=img}Object.assign(b,d,{updated:now()});persist();renderBook()},b);
+$('#renameBook').onclick=()=>{if(!isCP){renderBookDetailsEditor(b);return}showModal('編輯CP資訊',[['name','CP名稱','text'],['image','CP名片圖片網址','url']],d=>{if(isCP){const img=String(d.image||'').trim();if(img&&!/^(https?:\/\/|data:image\/)/i.test(img)){alert('CP名片請填圖片網址，或用「上傳圖片」選圖。');d.image=b.image||''}else d.image=img}Object.assign(b,d,{updated:now()});persist();renderBook()},b)};
 
 $$('[data-edit-folder]').forEach(x=>x.onclick=()=>{let f=db.folders.find(y=>y.id===x.dataset.editFolder);showModal(`編輯`,[['name','資料夾名稱','text']],d=>{f.name=d.name;f.updated=now();persist();renderBook()},f)});
 $$('[data-delete-folder]').forEach(x=>x.onclick=()=>{let f=db.folders.find(y=>y.id===x.dataset.deleteFolder);if(!f)return;showConfirmDialog(`確認刪除`,`確定要刪除「${f.name}」嗎？其中的文章會移至「待整理文章」資料夾，不會刪除文章內容。`,()=>{const holding=db.folders.find(y=>y[ownerField]===b.id&&y.id!==f.id&&y.name==='待整理文章')||{id:id(),[ownerField]:b.id,name:'待整理文章',order:db.folders.filter(y=>y[ownerField]===b.id&&y.id!==f.id).length,created:now()};if(!db.folders.includes(holding))db.folders.push(holding);db.articles.filter(a=>a.folderId===f.id).forEach(a=>{a.folderId=holding.id;a.updated=now()});db.folders=db.folders.filter(y=>y.id!==f.id);persist();renderBook()})});
@@ -8683,22 +8683,25 @@ const detail=book.detail||{};
 const image=detail.image||book.image||'';
 const fields=Array.isArray(detail.fields)?detail.fields:[];
 const visible=fields.filter(f=>String(f.value||'').trim()&&String(f.label||'').trim());
-if(!image&&!visible.length)return `<section class="catalog-browse-detail"><div class="catalog-browse-image"><div class="catalog-browse-image-empty"><span class="default-cover-icon" aria-hidden="true"></span></div></div><button class="catalog-browse-info" id="openBookDetails">請新增詳細資料</button></section>`;
+const showCustom=detail.showCustomFields===true||(detail.showCustomFields===undefined&&fields.length>0);
+if(!showCustom)return `<section class="catalog-browse-detail no-custom"><div class="catalog-browse-image" id="openBookDetails" role="button" tabindex="0" aria-label="編輯書籍資訊">${image?`<img src="${esc(image)}" alt="書籍圖片">`:'<div class="catalog-browse-image-empty"><span class="default-cover-icon" aria-hidden="true"></span></div>'}</div></section>`;
+if(!image&&!visible.length)return `<section class="catalog-browse-detail has-custom"><div class="catalog-browse-image"><div class="catalog-browse-image-empty"><span class="default-cover-icon" aria-hidden="true"></span></div></div><button class="catalog-browse-info" id="openBookDetails">請新增詳細資料</button></section>`;
 const rows=visible.map(f=>`<div class="role-detail-field"><span>${inlineMarkdown(f.label)}</span><strong>${inlineMarkdownLines(f.value)}</strong></div>`).join('');
-return `<section class="catalog-browse-detail"><div class="catalog-browse-image">${image?`<img src="${esc(image)}" alt="書籍圖片">`:'<div class="catalog-browse-image-empty"><span class="default-cover-icon" aria-hidden="true"></span></div>'}</div><div class="catalog-browse-info" id="openBookDetails" role="button" tabindex="0" aria-label="編輯書籍詳細資料"><div class="role-detail-fields">${rows||'<span class="muted">尚未新增自訂欄位</span>'}</div></div></section>`;
+return `<section class="catalog-browse-detail has-custom"><div class="catalog-browse-image">${image?`<img src="${esc(image)}" alt="書籍圖片">`:'<div class="catalog-browse-image-empty"><span class="default-cover-icon" aria-hidden="true"></span></div>'}</div><div class="catalog-browse-info" id="openBookDetails" role="button" tabindex="0" aria-label="編輯書籍詳細資料"><div class="role-detail-fields">${rows||'<span class="muted">尚未新增自訂欄位</span>'}</div></div></section>`;
 }
 function renderBookDetailsEditor(book){
 const old=book.detail||{};
 let fields=Array.isArray(old.fields)?old.fields.map(f=>({...f,id:f.id||id()})):[];
 const imageValue=old.image||book.image||'';
+const showCustom=old.showCustomFields===true||(old.showCustomFields===undefined&&fields.length>0);
 const overlay=document.createElement('div');overlay.className='modal-back role-detail-modal-back';overlay.style.display='flex';overlay.style.zIndex='30';
 const rowMarkup=()=>fields.map((f,i)=>`<div class="role-detail-edit-row book-detail-edit-row" data-book-detail-row="${i}"><input data-book-label aria-label="欄位名稱" placeholder="項目名稱" value="${esc(f.label||'')}"><textarea data-book-value aria-label="欄位內容" placeholder="填寫內容">${esc(f.value||'')}</textarea><div class="role-detail-row-actions"><button type="button" class="danger" data-book-delete="${i}">刪除</button><button type="button" data-book-up="${i}" aria-label="上移" ${i===0?'disabled':''}>↑</button><button type="button" data-book-down="${i}" aria-label="下移" ${i===fields.length-1?'disabled':''}>↓</button></div></div>`).join('');
 const sync=()=>{$$('#bookDetailRows [data-book-detail-row]').forEach((row,i)=>{if(!fields[i])return;fields[i].label=row.querySelector('[data-book-label]').value;fields[i].value=row.querySelector('[data-book-value]').value})};
 const draw=()=>{$('#bookDetailRows').innerHTML=rowMarkup();enableDragSort('#bookDetailRows','.role-detail-edit-row','[data-book-up]','[data-book-down]');$$('[data-book-up],[data-book-down],[data-book-delete]').forEach(btn=>btn.onclick=()=>{sync();const i=Number(btn.dataset.bookUp??btn.dataset.bookDown??btn.dataset.bookDelete);if(btn.hasAttribute('data-book-delete')){showConfirmDialog('刪除欄位','確定刪除此欄位？',()=>{fields.splice(i,1);draw()},'刪除');return}const j=btn.hasAttribute('data-book-up')?i-1:i+1;if(j<0||j>=fields.length)return;[fields[i],fields[j]]=[fields[j],fields[i]];draw()})};
-overlay.innerHTML=`<section class="modal role-detail-modal book-detail-modal" role="dialog" aria-modal="true" aria-label="${esc(book.name)}詳細資料編輯"><div class="role-detail-modal-heading"><div><div class="eyebrow">BOOK PROFILE</div><h3>${esc(book.name)}｜詳細資料</h3><p class="muted">左側設定書籍圖片，右側管理自訂欄位。</p></div></div><section class="role-detail-editor"><div class="role-detail-editor-layout book-detail-editor-layout"><div class="role-detail-editor-left book-detail-image-column"><div class="field"><label for="bookDetailImage">書籍圖片網址</label><input id="bookDetailImage" type="url" placeholder="貼上書籍圖片網址" value="${esc(imageValue)}"></div></div><div class="role-detail-editor-right book-detail-fields-column"><div class="role-detail-edit-heading"><h2>自訂欄位</h2></div><p class="muted">可自行新增、刪除及排序需要的欄位。</p><div id="bookDetailRows"></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button type="button" class="primary" id="addBookDetailField">＋ 新增欄位</button></div></div></div><div class="actions" style="justify-content:flex-end;margin-top:20px"><button type="button" id="cancelBookDetails">取消</button><button class="primary" id="saveBookDetails">保存詳細資料</button></div></section></section>`;
-document.body.appendChild(overlay);overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});$('#cancelBookDetails').onclick=()=>overlay.remove();draw();
+overlay.innerHTML=`<section class="modal role-detail-modal book-detail-modal" role="dialog" aria-modal="true" aria-label="${esc(book.name)}詳細資料編輯"><div class="role-detail-modal-heading"><div><div class="eyebrow">BOOK PROFILE</div><h3>編輯書籍資訊</h3></div></div><section class="role-detail-editor"><div class="role-detail-editor-layout book-detail-editor-layout" style="grid-template-columns:minmax(0,1fr)"><div class="role-detail-editor-left book-detail-image-column"><div class="field"><label for="bookDetailName">書籍名稱</label><input id="bookDetailName" type="text" value="${esc(book.name||'')}"></div><div class="field" style="margin-top:16px"><label for="bookDetailImage">書籍圖片</label><input id="bookDetailImage" type="url" placeholder="貼上書籍圖片網址" value="${esc(imageValue)}"></div><label class="book-custom-switch-row"><span>自訂欄位</span><input class="book-custom-switch" id="bookCustomSwitch" type="checkbox" ${showCustom?'checked':''}></label></div><div class="role-detail-editor-right book-detail-fields-column" id="bookDetailFieldsWrap" style="display:${showCustom?'':'none'}"><div class="role-detail-edit-heading"><h2>自訂欄位</h2></div><p class="muted">可自行新增、刪除及排序需要的欄位。</p><div id="bookDetailRows"></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button type="button" class="primary" id="addBookDetailField">＋ 新增欄位</button></div></div></div><div class="actions" style="justify-content:flex-end;margin-top:20px"><button type="button" id="cancelBookDetails">取消</button><button class="primary" id="saveBookDetails">保存詳細資料</button></div></section></section>`;
+document.body.appendChild(overlay);overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});$('#cancelBookDetails').onclick=()=>overlay.remove();draw();$('#bookCustomSwitch').onchange=e=>{$('#bookDetailFieldsWrap').style.display=e.target.checked?'':'none'};
 $('#addBookDetailField').onclick=()=>{sync();fields.push({id:id(),label:'',value:''});draw();$('#bookDetailRows [data-book-label]:last-of-type')?.focus()};
-$('#saveBookDetails').onclick=()=>{sync();const image=$('#bookDetailImage').value.trim();book.detail={image,fields:fields.filter(f=>String(f.label||'').trim()||String(f.value||'').trim())};book.image=image;book.updated=now();persist();overlay.remove();renderBook()};
+$('#saveBookDetails').onclick=()=>{sync();const name=$('#bookDetailName').value.trim();if(!name){alert('請先填寫書籍名稱。');$('#bookDetailName').focus();return}const image=$('#bookDetailImage').value.trim();book.name=name;book.detail={image,showCustomFields:$('#bookCustomSwitch').checked,fields:fields.filter(f=>String(f.label||'').trim()||String(f.value||'').trim())};book.image=image;book.updated=now();persist();overlay.remove();renderBook()};
 initImageUrlPreviews(overlay);
 }
 function renderWorldDetailsCard(world){
