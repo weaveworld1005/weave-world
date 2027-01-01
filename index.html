@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="82d627271dcc">
+<meta name="wyw-build" content="022a1e17be51">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5683,7 +5683,7 @@ function showNext(){
  text.textContent=job.text;
  card.appendChild(text);
  var input=null;
- if(job.prompt){
+ if(job.prompt||job.confirm){
   input=document.createElement('input');
   input.type='text';input.id='wywNativeInput';
   card.appendChild(input);
@@ -5696,21 +5696,21 @@ function showNext(){
   if(job.cb)job.cb(value);
   showNext();
  }
- if(job.prompt){
+ if(job.prompt||job.confirm){
   var cancelBtn=document.createElement('button');
   cancelBtn.type='button';cancelBtn.id='wywNativeCancel';cancelBtn.textContent='取消';
-  cancelBtn.addEventListener('click',function(){done(null);});
+  cancelBtn.addEventListener('click',function(){done(job.confirm?false:null);});
   actions.appendChild(cancelBtn);
  }
  var okBtn=document.createElement('button');
  okBtn.type='button';okBtn.id='wywNativeOk';okBtn.textContent='確定';
- okBtn.addEventListener('click',function(){done(job.prompt?input.value:undefined);});
+ okBtn.addEventListener('click',function(){done(job.prompt?input.value:job.confirm?true:undefined);});
  actions.appendChild(okBtn);
  card.appendChild(actions);
  dialog.appendChild(card);
  dialog.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&job.prompt){e.preventDefault();done(input.value);}
-  else if(e.key==='Escape'){e.preventDefault();done(job.prompt?null:undefined);}
+  else if(e.key==='Escape'){e.preventDefault();done(job.prompt?null:job.confirm?false:undefined);}
  });
  document.body.appendChild(dialog);
  if(input)input.focus();else okBtn.focus();
@@ -5719,6 +5719,7 @@ window.alert=function(message){
  queue.push({text:String(message==null?'':message),prompt:false,cb:null});
  showNext();
 };
+window.wywConfirmInternal=function(text,cb){queue.push({text:String(text||''),confirm:true,cb:cb});showNext();};
 window.wywPromptInternal=function(text,cb){
  queue.push({text:String(text||''),prompt:true,cb:cb});
  showNext();
@@ -6464,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='82d627271dcc';
+var BUILD_STAMP='022a1e17be51';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6982,9 +6983,9 @@ function renderView(v,t){
  overlay.querySelector('[data-view-close]').onclick=function(){overlay.remove();};
  overlay.querySelector('[data-view-edit]').onclick=function(){overlay.remove();editId=t.id;renderEdit(v);};
  overlay.querySelector('[data-view-delete]').onclick=function(){
-  if(!confirm('確定要刪除這個待辦嗎？'))return;
+  window.wywConfirmInternal('確定要刪除這個待辦嗎？',function(ok){if(!ok)return;
   db.todos=todos().filter(function(x){return x.id!==t.id;});
-  persist();overlay.remove();renderList(v);};
+  persist();overlay.remove();renderList(v);});};
  var lb=overlay.querySelector('[data-view-link]');
  if(lb)lb.onclick=function(){overlay.remove();openLink(t);};
 }
@@ -7098,9 +7099,9 @@ function renderEdit(v){
  overlay.querySelector('#todoCancel').onclick=closeEdit;
  var del=overlay.querySelector('#todoDelete');
  if(del)del.onclick=function(){
-  if(!confirm('確定要刪除這個待辦嗎？'))return;
+  window.wywConfirmInternal('確定要刪除這個待辦嗎？',function(ok){if(!ok)return;
   db.todos=todos().filter(function(x){return x.id!==t.id;});
-  persist();closeEdit();};
+  persist();closeEdit();});};
  overlay.querySelector('#todoSave').onclick=function(){
   var name=title.value.trim();
   if(!name){alert('請先填待辦標題。');title.focus();return;}
