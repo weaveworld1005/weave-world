@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="1c526d22cc8f">
+<meta name="wyw-build" content="8ffc7d69bf69">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -42,7 +42,7 @@ html.welcome-mode::-webkit-scrollbar,html.welcome-mode body::-webkit-scrollbar{d
 .preview .small-note-spaced,.library-render .small-note-spaced,.markdown-body .small-note-spaced{margin-top:2.2em}
 .preview .small-note-spaced-after,.library-render .small-note-spaced-after,.markdown-body .small-note-spaced-after{margin-bottom:2.2em} .related-articles-section .small-note,#encyManagementSection .small-note,.book-custom-area-section .small-note,#worldManagement .small-note,#roleManagement .small-note,#worldRelatedCharsSection .small-note,#worldRelatedOrgsSection .small-note{display:block;font-size:.78em;color:var(--muted);line-height:1.55;margin:.45em 0} #encyManagementSection .section-head h2,.related-articles-grouped .section-head h2,.book-custom-area-section .section-head h2,#worldManagement .section-head h2,#roleManagement .section-head h2{font-size:2em;font-weight:400}
 #encyManagementSection .area-heading-row h2,.book-custom-area-section .area-heading-row h2,#worldManagement .area-heading-row h2,#roleManagement .area-heading-row h2,.area-heading-row h2{font-size:21px} #encyManagementSection .book-folder-name,.related-articles-grouped .book-folder-name,#bookFolders .book-folder-name,#worldFolders .book-folder-name{font-size:1.35em;font-weight:400;font-family:Georgia,"Noto Serif TC",serif} #encyManagementSection .article-row>.left strong,.related-articles-grouped .article-row>.left strong,#bookFolders .article-row>.left strong,#worldFolders .article-row>.left strong{font-size:1.15em!important;font-weight:400!important} html.wyw-has-custom-font #encyManagementSection .article-row>.left strong,html.wyw-has-custom-font .related-articles-grouped .article-row>.left strong,html.wyw-has-custom-font #bookFolders .article-row>.left strong,html.wyw-has-custom-font #worldFolders .article-row>.left strong{font-family:var(--site-font-family,Inter),-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif!important}
-.preview .spoiler,.library-render .spoiler{display:inline-block;background:#777;color:transparent;border-radius:4px;padding:0 .25em;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.preview .spoiler,.library-render .spoiler{display:inline;background:#777;color:transparent;border-radius:4px;padding:0 .15em;cursor:pointer;user-select:none;transition:background .15s,color .15s}
 .preview .spoiler.revealed,.library-render .spoiler.revealed{background:var(--surface2);color:var(--ink);user-select:text}
 .preview .custom-color{color:var(--swatch-color);font-weight:400}.custom-color{color:var(--swatch-color);font-weight:400}.custom-color .dialogue{color:inherit!important}.custom-color strong,.custom-color b{font-weight:400!important}
 .preview .table-scroll{width:100%;max-width:100%;min-width:0;overflow-x:hidden;margin:14px 0}
@@ -358,7 +358,7 @@ html.welcome-mode::-webkit-scrollbar,html.welcome-mode body::-webkit-scrollbar{d
 }
 
 .markdown-body blockquote{margin:12px 0 30px;padding:10px 16px;background:var(--quote);border-left:3px solid var(--accent);border-radius:0}
-.markdown-body .spoiler{display:inline-block;background:#777;color:transparent;border-radius:4px;padding:0 .25em;cursor:pointer;user-select:none}
+.markdown-body .spoiler{display:inline;background:#777;color:transparent;border-radius:4px;padding:0 .15em;cursor:pointer;user-select:none}
 .markdown-body .spoiler.revealed{background:var(--surface2);color:var(--ink);user-select:text}
 /* v100：收納框標題支援 Markdown 標題層級；更多資料以收納框收藏 */
 .markdown-body details.article-collapse>summary h1,
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='1c526d22cc8f';
+var BUILD_STAMP='8ffc7d69bf69';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
