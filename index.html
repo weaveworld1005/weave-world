@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="8b36003a1117">
+<meta name="wyw-build" content="f76caf11e240">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='8b36003a1117';
+var BUILD_STAMP='f76caf11e240';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -8394,7 +8394,7 @@ function renderEncyclopediaEntry(){
  const supplementHtml=(suppEditing||entry.supplementVisible!==false)?`<section class="supp-section ${suppEditing?'encyclopedia-entry-shell':''}" id="encySupplementSection"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">${suppEditing?`<input id="encySupplementTitle" value="${esc(entry.supplementTitle||'補充資料')}" placeholder="補充資料" style="font:normal 21px Georgia,'Noto Serif TC',serif;border:none;background:transparent;padding:0;width:100%">`:`<h2>${esc(entry.supplementTitle||'補充資料')}</h2>`}</div><div class="supp-layout"><div class="supp-text" ${!suppEditing&&!(entry.supplementText||'').trim()?'style="display:none"':''}>${suppEditing?`<div class="ency-editor-frame"><div class="desktop-quickbar" id="suppDesktopQuickbar" aria-label="文章快捷工具"><div class="desktop-quickbar-fixed"><button type="button" data-supp-qb="menu" title="快捷工具菜單" aria-label="快捷工具菜單">☰</button><button type="button" data-supp-qb="undo" title="復原" aria-label="復原">↰</button><button type="button" data-supp-qb="redo" title="重作" aria-label="重作">↱</button></div><div class="desktop-quickbar-custom" id="suppDesktopQuickbarCustom"></div><button type="button" class="desktop-quickbar-settings" data-supp-qb="settings" title="快捷設定" aria-label="快捷設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.7.9l2-.8 2 3.5-1.5 1.5a7.7 7.7 0 0 1 0 2l1.5 1.5-2 3.5-2-.8a7.5 7.5 0 0 1-1.7.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.7-.9l-2 .8-2-3.5 1.5-1.5a7.7 7.7 0 0 1 0-2L3.7 8.5l2-3.5 2 .8a7.5 7.5 0 0 1 1.7-.9L10 2.8Z"/><circle cx="12" cy="11" r="3.1"/></svg></button></div><textarea id="encySupplementText" placeholder="撰寫補充資料…">${esc(entry.supplementText||'')}</textarea></div><div class="mobile-quickbar" id="suppMobileQuickbar" aria-label="文章快捷工具"><button type="button" class="quickbar-fixed quickbar-menu-button" data-supp-qb="menu" aria-label="開啟菜單" title="菜單">☰</button><button type="button" class="quickbar-fixed" data-supp-qb="undo" aria-label="復原" title="復原">↰</button><button type="button" class="quickbar-fixed" data-supp-qb="redo" aria-label="重作" title="重作">↱</button><div class="quickbar-custom" id="suppMobileQuickbarCustom"></div><button type="button" class="quickbar-fixed quickbar-settings-button" data-supp-qb="settings" aria-label="快捷設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.7.9l2-.8 2 3.5-1.5 1.5a7.7 7.7 0 0 1 0 2l1.5 1.5-2 3.5-2-.8a7.5 7.5 0 0 1-1.7.9l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.7-.9l-2 .8-2-3.5 1.5-1.5a7.7 7.7 0 0 1 0-2L3.7 8.5l2-3.5 2 .8a7.5 7.5 0 0 1 1.7-.9L10 2.8Z"/><circle cx="12" cy="11" r="3.1"/></svg></button></div>`:`<div class="markdown-body">${markdown(entry.supplementText||'')}</div>`}</div><div class="supp-fields ${(!suppEditing&&suppInfo.some(x=>String(x.label||'').trim()||String(x.value||'').trim()))?'supp-fields-reading':''}" id="encySupplementFields">${suppInfo.map(suppRowHtml).join('')}${suppEditing?`<div class="supp-add"><button type="button" id="suppAddCategory">＋ 新增資料分類</button><button type="button" id="suppAddField">＋ 新增資料欄位</button></div>`:''}</div>${suppEditing?`<div style="display:flex;justify-content:flex-end;margin-top:16px;order:3"><button type="button" class="primary" id="suppSaveArea">保存</button></div>`:`<div style="display:flex;justify-content:flex-end;margin-top:16px;order:3"><button type="button" id="suppEditArea">編輯區域</button></div>`}</div></section>`:' ';
  host.innerHTML=`<div class="ency-detail-wrap" id="encyDetailWrap"><button class="ghost" id="backEncyclopedia">← 返回</button><aside class="ency-detail-toc" id="encyDetailToc" aria-label="角色頁面懸浮菜單"><div class="ency-detail-toc-title">CHARACTER INDEX</div><nav id="encyDetailTocList"></nav></aside>
  <div class="encyclopedia-entry-shell">
-  <div class="encyclopedia-entry-top"><div class="ency-entry-top-row"><div><div class="eyebrow">CHARACTER PROFILE</div>${editing?`<input class="ency-title-input" id="encyName" value="${esc(entry.name||'')}" placeholder="角色名稱">`:`<h1 class="ency-title">${esc(entry.name||'未命名角色')}</h1>`}</div>${!editing?'<button id="encyEdit">編輯</button>':''}</div></div>
+  <div class="encyclopedia-entry-top"><div class="ency-entry-top-row"><div><div class="eyebrow">CHARACTER PROFILE</div>${editing?`<input class="ency-title-input" id="encyName" value="${esc(entry.name||'')}" placeholder="角色名稱">`:`<h1 class="ency-title">${esc(entry.name||'未命名角色')}</h1>`}</div>${editing?'<button id="encySaveTop" class="primary">保存</button>':'<button id="encyEdit">編輯</button>'}</div></div>
   ${editing?`<div class="ency-summary-edit"><div class="field"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label style="margin:0">曾在此世界留下故事</label><button type="button" id="encyWorldTagsBtn" style="flex:none">登記</button></div>${(Array.isArray(entry.worldIds)&&entry.worldIds.length)?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${entry.worldIds.map(id=>(db.worlds||[]).find(w=>w.id===id)?.name).filter(Boolean).map(name=>`<span style="border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85em;background:var(--surface2)">${esc(name)}</span>`).join('')}</div>`:''}</div><label>角色銘言</label><textarea id="encySummary" placeholder="撰寫角色銘言…">${esc(entry.summary||'')}</textarea><label>角色資料標題（留白則隱藏標題）</label><input id="encyInfoBoxTitle" value="${esc(entry.infoBoxTitle||'')}" placeholder="角色資料"></div>`:''}
   <div class="encyclopedia-layout">
    <main class="encyclopedia-main">
@@ -8507,6 +8507,7 @@ const hostEl=$('#encySupplementFields');if(!hostEl)return;hostEl.querySelectorAl
    persist();if(stayEditing)return true;encyclopediaEditing=false;renderEncyclopediaEntry();return true;
   };
   $('#encySave').onclick=()=>saveEncyclopediaEntry(false);
+  const encySaveTop=$('#encySaveTop');if(encySaveTop)encySaveTop.onclick=()=>saveEncyclopediaEntry(false);
  }
 }
 function deleteManagedArticle(articleId,rerender){
