@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="cf7d99010534">
+<meta name="wyw-build" content="6d61fe60b845">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5320,7 +5320,7 @@ new MutationObserver(enhance).observe(document.body,
  {childList:true,subtree:true});
 })();
 </script>
-
+<style id="wyw-mobile-menu-cover">@media(max-width:900px){.sidebar{z-index:2100!important}.sidebar-backdrop{z-index:2050!important}}</style>
 <style id="wyw-common-style">
 /* 鎖圖示照造物主 2026-12-29 參考圖的粗線鎖：去背透明底、
    stroke=currentColor，顏色用主題 --accent，換主題自動變色。
@@ -6466,7 +6466,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='cf7d99010534';
+var BUILD_STAMP='6d61fe60b845';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7470,15 +7470,15 @@ ensure();
 
 <script>
 (function(){
-if(localStorage.getItem('wyw_formal_article_date_v1'))return;
+if(localStorage.getItem('wyw_formal_article_date_v2'))return;
 var tries=0;
 function run(){
  tries++;
  if(typeof db==='undefined'||!db||!Array.isArray(db.articles)||typeof persist!=='function'){if(tries<80)setTimeout(run,500);return}
  if(localStorage.getItem('wyw_github_token_v1')&&typeof githubSyncState!=='undefined'&&githubSyncState!=='ready'&&githubSyncState!=='idle'){if(tries<80)setTimeout(run,500);return}
  var now=new Date();var label=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' '+now.toLocaleTimeString('zh-TW',{hour:'numeric',minute:'2-digit'});
- db.articles.forEach(function(a){a.updated=label;if(!a.created)a.created=label});
- localStorage.setItem('wyw_formal_article_date_v1','1');persist();
+ ['articles','books','encyclopediaEntries','worlds','folders','inspirations','quotes'].forEach(function(k){(db[k]||[]).forEach(function(a){a.updated=label;if(!a.created)a.created=label})});
+ localStorage.setItem('wyw_formal_article_date_v2','1');persist();
  if(typeof render==='function')render();
 }
 setTimeout(run,800);
@@ -9688,7 +9688,7 @@ function renderObservatory(v){
   +`<div class="observatory-layout observatory-desktop"><div class="observatory-left">${birthdayHtml?`<div class="observatory-birthday">${birthdayHtml}</div>`:''}<div class="observatory-recent">${tabsHtml(catFilters)}<div class="observatory-items"></div></div></div><div class="observatory-all"><div class="obs-sechead"><h2>最近編輯</h2></div><div class="observatory-all-items"></div></div></div>`
   +`<div class="observatory-mobile">${birthdayHtml}${tabsHtml([['all','綜合'],...catFilters])}<div class="observatory-items"></div></div>`;
  v.querySelectorAll('[data-birthday-char]').forEach(btn=>btn.onclick=()=>{activeEncyclopedia=btn.dataset.birthdayChar;encyclopediaEditing=false;renderEncyclopediaEntry()});
- const obsDayLabel=x=>{const m=String(x.updated||'').match(/(\d{1,2})\/(\d{1,2})/);return m?`${+m[1]} 月 ${+m[2]} 日`:'未標日期'};
+ const obsDayLabel=x=>{const t=String(x.updated||'');let m=t.match(/\d{4}\/(\d{1,2})\/(\d{1,2})/)||t.match(/(\d{1,2})\/(\d{1,2})/);return m?`${+m[1]} 月 ${+m[2]} 日`:'未標日期'};
  const obsTimeLabel=x=>{const m=String(x.updated||'').match(/(上午|下午|中午|晚上|凌晨)?\s*\d{1,2}:\d{2}/);return m?m[0].replace(/\s+/g,''):(x.updated||'時間未記錄')};
  const drawInto=(host,items,fullMeta)=>{const groups=[];items.forEach(x=>{const day=obsDayLabel(x);if(!groups.length||groups[groups.length-1].day!==day)groups.push({day,items:[]});groups[groups.length-1].items.push(x)});host.innerHTML=items.length?groups.map(g=>`<div class="obs-day">${esc(g.day)}</div><div class="obs-daygroup">${g.items.map(x=>{const excerpt=wywPlainExcerpt(x.content,60);const meta=x.type==='article'?`文章 · ${esc(obsTimeLabel(x))}`:fullMeta?`${esc(x.section)}${x.ownerName?' · '+esc(x.ownerName):''} · ${esc(obsTimeLabel(x))} · ${esc(x.detail||'')}`:`${esc(x.section)}${x.ownerName?' · '+esc(x.ownerName):''} · ${esc(obsTimeLabel(x))}`;return `<div class="obs-tl"><span class="obs-pt"></span><article class="obs-card"><div class="obs-card-main"><strong>${(x.isPublic===false||x.isPublic==='false'||x.isPublic===0)?'<span class="wyw-no-ico" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><text x="12" y="15.4" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="7.2" font-weight="900" letter-spacing="-0.4" fill="currentColor" stroke="none">NO</text><circle cx="12" cy="12" r="8.7"/><path d="M5.9 5.9L18.1 18.1"/></svg></span>':''}${(x.locked||x.password)?'<span class="wyw-lock-ico" aria-hidden="true"><svg viewBox="0 0 20 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10.8V7.2a3.5 3.5 0 0 1 7 0v3.6"/><rect x="3.5" y="10.3" width="13" height="11" rx="1.8"/><rect x="9" y="13.8" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span>':''}${esc(x.title)}</strong><small>${meta}</small>${excerpt?`<p class="observatory-excerpt">${esc(excerpt)}</p>`:''}</div><div class="actions"><button type="button" data-edit-observatory="${esc(x.id)}">編輯</button><button type="button" data-open-observatory="${esc(x.id)}">${x.locked?'解鎖':'閱讀'}</button></div></article></div>`}).join('')}</div>`).join(''):'<div class="empty">這個分類目前沒有可顯示的內容。</div>';host.querySelectorAll('[data-edit-observatory]').forEach(button=>button.onclick=()=>editObservatoryItem(all.find(x=>x.id===button.dataset.editObservatory)));host.querySelectorAll('[data-open-observatory]').forEach(button=>button.onclick=()=>openObservatoryItem(all.find(x=>x.id===button.dataset.openObservatory)))};
  const setupTabs=(root,initial,fullMeta)=>{const host=root.querySelector('.observatory-items');let selected=initial;const draw=()=>drawInto(host,selected==='all'?all:all.filter(x=>observatoryCategory(x)===selected),fullMeta);root.querySelectorAll('[data-observatory-filter]').forEach(button=>button.onclick=()=>{selected=button.dataset.observatoryFilter;root.querySelectorAll('[data-observatory-filter]').forEach(x=>{const active=x===button;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active))});draw()});draw()};
@@ -9762,7 +9762,7 @@ function renderStats(v){
   ['書籍',bookItems.length],['書籍文章',bookArticles],
   ['角色',roleEntries.length],['角色文章',roleArticles],
   ['CP',cpItems.length],['CP文章',cpArticles],
-  ['世界觀',db.worlds.filter(x=>x.kind!=='organization').length],['世界觀文章',worldArticles],['百業',organizationItems.length],['百業織錄文章',organizationArticles]
+  ['百業',organizationItems.length],['百業織錄文章',organizationArticles],['世界觀',db.worlds.filter(x=>x.kind!=='organization').length],['世界觀文章',worldArticles]
  ];
  const sign=compareDelta===null?'':compareDelta>0?'+':'';
  const compareDisplay=compareDelta===null?'尚無七天前紀錄':`${sign}${compareDelta.toLocaleString()} 字`;
