@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="29f8faf6be04">
+<meta name="wyw-build" content="556ce1e086b5">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='29f8faf6be04';
+var BUILD_STAMP='556ce1e086b5';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7333,7 +7333,7 @@ var timer=setInterval(function(){
    changed=true;
   }
   if(!db.encyclopediaEntries.length){
-   db.encyclopediaEntries.push({id:'demo-character',name:'測試角色',alias:'',summary:'',image:'',info:(typeof defaultCharacterProfileInfo==='function'?defaultCharacterProfileInfo():[]),content:'## 簡介\n\n在此撰寫角色介紹。\n\n## 外貌\n\n\n## 性格\n\n\n## 經歷\n\n',created:now,updated:now,order:0});
+   db.encyclopediaEntries.push({id:'demo-character',name:'測試角色',alias:'',summary:'',image:'',info:(typeof defaultCharacterProfileInfo==='function'?defaultCharacterProfileInfo():[]),content:'## 簡介\n\n在此撰寫角色介紹。\n---\n## 外貌\n\n---\n## 性格\n\n---\n## 經歷',created:now,updated:now,order:0});
    if(typeof ensureDefaultFolder==='function')ensureDefaultFolder('characterprofileId','demo-character');
    if(typeof ensureProfileFolder==='function')ensureProfileFolder('demo-character');
    changed=true;
@@ -7395,6 +7395,24 @@ var timer=setInterval(function(){
   if(changed){persist();if(typeof render==='function')render();}
  }catch(e){if(tries>100)clearInterval(timer);}
 },100);
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var MARK='wyw_formal_test_content_v4';
+try{if(localStorage.getItem(MARK))return;}catch(e){return;}
+var tries=0,timer=setInterval(function(){tries++;try{
+ if(typeof db==='undefined'||typeof persist!=='function')return;
+ var token='';try{token=localStorage.getItem('wyw_github_token_v1')||'';}catch(e){}
+ var sync=window.__wywSync;
+ if(token&&sync&&sync.state&&!sync.state.loaded){if(sync.state.loadError||sync.state.pendingChoice||tries>100)clearInterval(timer);return;}
+ clearInterval(timer);
+ var old='## 簡介\n\n在此撰寫角色介紹。\n\n## 外貌\n\n\n## 性格\n\n\n## 經歷\n\n';
+ var ch=(db.encyclopediaEntries||[]).find(function(e){return e.id==='demo-character'&&e.content===old;});
+ if(ch){ch.content='## 簡介\n\n在此撰寫角色介紹。\n---\n## 外貌\n\n---\n## 性格\n\n---\n## 經歷';persist();if(typeof render==='function')render();}
+ try{localStorage.setItem(MARK,'1');}catch(e){}
+}catch(e){if(tries>100)clearInterval(timer);}},100);
 })();
 </script>
 <script>
