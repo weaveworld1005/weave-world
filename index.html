@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="f93cf7ef3b55">
+<meta name="wyw-build" content="8b36003a1117">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6465,7 +6465,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='f93cf7ef3b55';
+var BUILD_STAMP='8b36003a1117';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7346,6 +7346,54 @@ var timer=setInterval(function(){
  }catch(e){
   if(tries>100)clearInterval(timer);
  }
+},100);
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var MARK='wyw_formal_test_content_v3';
+try{if(localStorage.getItem(MARK))return;}catch(e){return;}
+var tries=0;
+var timer=setInterval(function(){
+ tries++;
+ try{
+  if(typeof db==='undefined'||typeof persist!=='function')return;
+  var token='';try{token=localStorage.getItem('wyw_github_token_v1')||'';}catch(e){}
+  var sync=window.__wywSync;
+  if(token&&sync&&sync.state&&!sync.state.loaded){
+   if(sync.state.loadError||sync.state.pendingChoice||tries>100)clearInterval(timer);
+   return;
+  }
+  clearInterval(timer);
+  if(!Array.isArray(db.books))db.books=[];
+  if(!Array.isArray(db.worlds))db.worlds=[];
+  if(!Array.isArray(db.articles))db.articles=[];
+  if(!Array.isArray(db.encyclopediaEntries))db.encyclopediaEntries=[];
+  var now=Date.now(),changed=false;
+  if(!db.books.some(function(b){return b.cpDatabase;})){
+   db.books.push({id:'demo-cp',name:'測試 CP',image:'',cpDatabase:true,order:db.books.length,created:now,updated:now});
+   if(typeof ensureDefaultFolder==='function')ensureDefaultFolder('cpId','demo-cp');
+   changed=true;
+  }
+  if(!db.worlds.some(function(w){return w.kind!=='organization';})){
+   db.worlds.push({id:'demo-world',name:'測試世界',image:'',order:db.worlds.length,created:now,updated:now});
+   if(typeof ensureDefaultFolder==='function')ensureDefaultFolder('worldId','demo-world');
+   changed=true;
+  }
+  if(!db.worlds.some(function(w){return w.kind==='organization';})){
+   db.worlds.push({id:'demo-organization',name:'測試百業',image:'',kind:'organization',order:db.worlds.filter(function(w){return w.kind==='organization';}).length,created:now,updated:now});
+   if(typeof ensureDefaultFolder==='function')ensureDefaultFolder('worldId','demo-organization');
+   changed=true;
+  }
+  var ch=db.encyclopediaEntries.find(function(e){return e.id==='demo-character'||e.name==='測試角色';});
+  if(ch&&!db.articles.some(function(a){return a.characterprofileId===ch.id;})){
+   db.articles.push({id:'demo-article',characterprofileId:ch.id,folderId:null,title:'測試文章',content:'這是一篇測試文章，用來確認文章可以正常顯示。',created:now,updated:now,order:0});
+   changed=true;
+  }
+  try{localStorage.setItem(MARK,'1');}catch(e){}
+  if(changed){persist();if(typeof render==='function')render();}
+ }catch(e){if(tries>100)clearInterval(timer);}
 },100);
 })();
 </script>
