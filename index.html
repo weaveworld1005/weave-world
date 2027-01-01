@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="ab42d34ac925">
+<meta name="wyw-build" content="4f4f65454cd0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6464,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='ab42d34ac925';
+var BUILD_STAMP='4f4f65454cd0';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6905,7 +6905,7 @@ function rowHtml(t){
  if(t.priority)parts.push('<span class="'+(t.priority==='P1'?'wyw-todo-p1':t.priority==='P2'?'wyw-todo-p2':'')+'">'+esc(t.priority)+'</span>');
  var due=dueText(t);
  if(due)parts.push('<span class="wyw-todo-over">'+esc(due)+'</span>');
- if(link)parts.push('<button type="button" class="wyw-todo-linkname" data-todo-link="'+esc(t.id)+'">'+esc(link.split('：').slice(1).join('：'))+'</button>');
+ if(link)parts.push('<button type="button" class="wyw-todo-linkname" data-todo-link="'+esc(t.id)+'" onclick="return window.__wywTodoLink(event,\''+esc(t.id)+'\')">'+esc(link.split('：').slice(1).join('：'))+'</button>');
  return '<div class="wyw-todo-row" data-todo-open="'+esc(t.id)+'" style="cursor:pointer">'+
   '<button type="button" class="wyw-todo-check'+(t.done?' done':'')+'" data-todo-toggle="'+esc(t.id)+'" aria-label="'+(t.done?'標記未完成':'標記完成')+'">'+(t.done?'✓':'')+'</button>'+
   '<div style="min-width:0">'+
@@ -6989,6 +6989,7 @@ function renderView(v,t){
  var lb=overlay.querySelector('[data-view-link]');
  if(lb)lb.onclick=function(){overlay.remove();openLink(t);};
 }
+window.__wywTodoLink=function(e,id){if(e){e.preventDefault();e.stopPropagation();}var t=todos().find(function(x){return String(x.id)===String(id);});if(t)openLink(t);return false;};
 function renderList(v){
  var list=todos().slice().sort(function(a,b){
   return String(a.created||'').localeCompare(String(b.created||''));});
