@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="9aac89ce24f0">
+<meta name="wyw-build" content="d3a10a39ac3a">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -3698,16 +3698,7 @@ html.welcome-mode .content {
 <main class="main"><header class="topbar"><div class="topbar-left" style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menu">☰</button><span class="crumb" id="crumb">WORKSPACE / HOME</span></div><div class="top-actions"><div class="history-actions"><button id="historyBack" aria-label="上一頁" title="上一頁" disabled>‹</button><button id="historyForward" aria-label="下一頁" title="下一頁" disabled>›</button></div><div class="profile-wrap"><button id="profileAvatarButton" class="avatar-button" aria-label="開啟個人資料" aria-expanded="false"><span class="avatar" id="topProfileAvatar">織</span></button><div class="profile-menu" id="profileMenu" hidden><div class="profile-identity"><span class="avatar profile-large" id="menuProfileAvatar">織</span></div><div class="profile-name" id="menuProfileName">織夢者</div><button class="profile-action" id="openProfileSettings">⚙　偏好設定</button><div class="profile-quick-controls"><div class="field"><label for="quickInterfaceTheme">介面主題</label><select id="quickInterfaceTheme" aria-label="選擇介面主題" data-no-unsaved-guard="true"><optgroup label="基本主題"><option value="light">淺色主題</option><option value="dark">深色主題</option></optgroup><optgroup label="獨立主題"><option value="blueRose">藍薔薇</option><option value="starlight">星空</option><option value="redRose">紅玫瑰</option><option value="blackIris">黑花鳶尾</option></optgroup></select></div><div class="field"><label for="quickSiteFont">選擇字體</label><select id="quickSiteFont" aria-label="選擇網站字體" data-no-unsaved-guard="true"><option value="">系統預設字體</option></select></div><div class="field"><label for="quickInterfaceFontSize"><span>介面文字大小</span><strong id="quickInterfaceFontSizeValue">15px</strong></label><input id="quickInterfaceFontSize" type="range" data-no-unsaved-guard="true" min="12" max="24" step="1" value="15"></div><div class="field"><label for="quickArticleFontSize"><span>文章文字大小</span><strong id="quickArticleFontSizeValue">15px</strong></label><input id="quickArticleFontSize" type="range" data-no-unsaved-guard="true" min="12" max="24" step="1" value="15"></div><div class="field"><label for="quickArticleLineHeight"><span>文章行距</span><strong id="quickArticleLineHeightValue">1.9</strong></label><input id="quickArticleLineHeight" type="range" data-no-unsaved-guard="true" min="1.3" max="2.6" step="0.1" value="1.9"></div><div class="field"><label for="quickWordMode">字數計算方式</label><select id="quickWordMode" aria-label="選擇字數計算方式" data-no-unsaved-guard="true"><option value="all">所有字元</option><option value="nosymbol">忽略符號</option><option value="chinese">中文字數</option></select></div><div class="sec-vis-row" id="mobileTocToggle" style="cursor:pointer"><span class="sec-vis-label profile-feather-label"><span class="default-avatar-feather" id="mobileTocFeather"></span>手機目錄</span><span class="sec-switch on" id="mobileTocSwitch"><span class="sec-thumb"></span></span></div></div></div></div></header><div class="content" id="view"></div></main></div>
 <div class="modal-back" id="modalBack"><div class="modal"><h3 id="modalTitle">新增資料</h3><div id="modalFields"></div><div class="modal-actions"><button id="modalCancel">取消</button><button class="primary" id="modalSave">建立</button></div></div></div>
 <div id="quickbarUnsavedLayer" role="dialog" aria-modal="true" aria-labelledby="quickbarUnsavedTitle"><div class="quickbar-unsaved-modal"><h3 id="quickbarUnsavedTitle">尚有內容未保存</h3><p>文章仍有尚未保存的修改。請先保存後再離開，避免內容遺失。</p><div class="quickbar-unsaved-actions"><button type="button" id="quickbarUnsavedCancel">繼續編輯</button><button type="button" class="primary" id="quickbarUnsavedSave">保存並離開</button></div></div></div>
-<script>
-try{
- var k='wyw_editor_v1';
- if(!localStorage.getItem(k)){
-  var now=Date.now();
-  var db={books:[],worlds:[],roles:[],encyclopediaEntries:[{id:'demo-char',name:'測試角色',age:'無法估計',gender:'',motto:'',content:'## 簡介\n\n在此撰寫角色介紹。\n---\n## 外貌\n\n---\n## 性格\n\n---\n## 經歷',createdAt:now,updatedAt:now}],articles:[{id:'demo-article',title:'測試文章',content:'測試內文',characterprofileId:'demo-char',createdAt:now,updatedAt:now}],folders:[],links:[],relationships:[],relLayout:{},customCharacters:[],inspirations:[],quotes:[],galleryCategories:[],galleryItems:[],trash:[],todos:[{id:'demo-todo',title:'代辦1',note:'代辦事件的補充說明',priority:'',due:'',linkKind:'article',linkId:'demo-article',done:false,created:now,updated:now}],wordHistory:{},wordHistoryByMode:{},wordSnapshotsByMode:{},settings:{}};
-  localStorage.setItem(k,JSON.stringify(db));
- }
-}catch(e){}
-</script>
+
 <style id="wyw-github-sync-style">
 /* GitHub 同步區段：融入偏好設定卡片，不用懸浮窗 */
 #settings-github .wyw-status{white-space:pre-line;background:rgba(127,127,127,.12);border-radius:8px;padding:10px 12px;margin:0 0 14px;line-height:1.6}
@@ -6473,7 +6464,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='9aac89ce24f0';
+var BUILD_STAMP='d3a10a39ac3a';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
