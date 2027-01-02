@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="86075d6ce0a8">
+<meta name="wyw-build" content="3939a6948f12">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6160,7 +6160,7 @@ function enhance(){
  // 已不是 ARTICLE，靠 wywCrumbIsArticle 標記分辨）。
  if(crumb.querySelector('.wyw-crumb-link')&&
     crumb.dataset.wywCrumbRendered===raw&&
-    (!isArticle||crumb.querySelectorAll('.wyw-crumb-link').length>=4)&&
+    (!isArticle||crumb.querySelectorAll('.wyw-crumb-link').length>=3)&&
     (crumb.dataset.wywCrumbArticleId||'')===(articleId||'')){
   // 主程式載入前先拆的預設路徑還沒記區域；主程式渲染同一路徑時補記，
   // 之後從這裡開文章才顯示正確區域（重新整理直達文章則不誤記迎賓頁）。
@@ -6537,7 +6537,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='86075d6ce0a8';
+var BUILD_STAMP='3939a6948f12';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
