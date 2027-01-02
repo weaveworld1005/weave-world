@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="dca415e4d87f">
+<meta name="wyw-build" content="7534c9027482">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6051,6 +6051,18 @@ function navigateArea(area){
     var byLabel=lst.filter(function(x){
      return upperName(x,'')===String(area.label).toUpperCase();})[0];
     if(byLabel)area.id=byLabel.id;
+    else{
+     var all=[['book',data0.books],['encyclopedia',data0.encyclopediaEntries],
+      ['role',data0.roles],['world',data0.worlds]];
+     for(var i=0;i<all.length;i++){
+      var hit=(all[i][1]||[]).filter(function(x){
+       return upperName(x,'')===String(area.label).toUpperCase();})[0];
+      if(hit){area.id=hit.id;
+       area.kind=all[i][0]==='book'?(hit.cpDatabase?'cp':'book'):
+        all[i][0]==='world'?(hit.kind==='organization'?'organization':'world'):all[i][0];
+       break;}
+     }
+    }
    }
   }
  }
@@ -6258,6 +6270,19 @@ function start(){
   new MutationObserver(function(){enhance();})
    .observe(crumb,{childList:true,characterData:true,subtree:true});
  }
+ setInterval(function(){
+  var crumb=document.getElementById('crumb');
+  if(!crumb||crumb.dataset.wywCrumbIsArticle!=='1')return;
+  var articleId=currentArticleId();
+  if(!articleId)return;
+  var title=(crumb.dataset.wywCrumbRaw||'').split(' / ').slice(1).join(' / ');
+  var derived=deriveArticleArea(articleId,title,false);
+  if(!derived||derived.kind==='page')return;
+  var want=derived.trail.map(function(x){return x.label;}).concat([title]).join(' / ');
+  if(crumb.dataset.wywCrumbRendered===want)return;
+  crumb.dataset.wywCrumbRendered='';
+  crumb.textContent='ARTICLE / '+title;
+ },1000);
 }
 window.__wywCrumbNav={parse:parseCrumb,navigate:navigate,enhance:enhance,
  areaFromSegments:areaFromSegments,deriveArticleArea:deriveArticleArea,
@@ -6491,7 +6516,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='dca415e4d87f';
+var BUILD_STAMP='7534c9027482';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
