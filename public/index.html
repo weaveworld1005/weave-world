@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="f75de5c75217">
+<meta name="wyw-build" content="719b95877494">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5698,7 +5698,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='f75de5c75217';
+var BUILD_STAMP='719b95877494';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6141,16 +6141,16 @@ setInterval(check,300);check();
 function enhance(sel){if(!sel||sel.dataset.wywTheme)return;sel.dataset.wywTheme='1';sel.style.display='none';
 var wrap=document.createElement('div');wrap.className='hl-picker wyw-theme-picker';sel.parentNode.insertBefore(wrap,sel.nextSibling);
 function render(){var cur=sel.options[sel.selectedIndex];var name=cur?cur.textContent:'';
-wrap.innerHTML='<button type="button" class="hl-current"><span class="hl-swatch" style="background:'+(C[sel.value]||'#fff')+'"></span>'+name+'<span class="hl-arrow">▾</span></button><div class="hl-menu" hidden></div>';
+var sw=C[sel.value]?'<span class="hl-swatch" style="background:'+C[sel.value]+'"></span>':'';wrap.innerHTML='<button type="button" class="hl-current">'+sw+name+'<span class="hl-arrow">▾</span></button><div class="hl-menu" hidden></div>';
 var menu=wrap.querySelector('.hl-menu');
 Array.prototype.forEach.call(sel.children,function(g){if(g.tagName==='OPTGROUP'){var h=document.createElement('div');h.textContent=g.label;h.style.cssText='padding:8px 12px 4px;font-size:13px;opacity:.65';menu.appendChild(h);
 Array.prototype.forEach.call(g.children,function(o){add(o);});}else if(g.tagName==='OPTION')add(g);});
 function add(o){var b=document.createElement('button');b.type='button';b.className='hl-opt';
-b.innerHTML='<span class="hl-swatch" style="background:'+(C[o.value]||'#fff')+'"></span>'+o.textContent+(o.value===sel.value?'<span style="margin-left:auto">✓</span>':'');
+b.innerHTML=(C[o.value]?'<span class="hl-swatch" style="background:'+C[o.value]+'"></span>':'')+o.textContent+(o.value===sel.value?'<span style="margin-left:auto">✓</span>':'');
 b.onclick=function(){sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));menu.hidden=true;render();};menu.appendChild(b);}
-wrap.querySelector('.hl-current').onclick=function(e){e.stopPropagation();menu.hidden=!menu.hidden;};}
+wrap.querySelector('.hl-current').onclick=function(e){e.stopPropagation();var was=menu.hidden;render();wrap.querySelector('.hl-menu').hidden=!was;};}
 render();sel.addEventListener('change',render);}
-setInterval(function(){enhance(document.getElementById('themeSelect'));enhance(document.getElementById('quickInterfaceTheme'));},400);})();
+setInterval(function(){document.querySelectorAll('select').forEach(enhance);},400);})();
 </script>
 
 
@@ -8603,7 +8603,7 @@ v.innerHTML=header('PREFERENCES / SETTINGS','偏好設定','調整專屬於你�
 
 </div></section>
 <section class="card setting-section-v4" id="settings-system">
-<div style="text-align:center;padding:18px 12px 22px"><div style="font-size:20px;font-weight:700;letter-spacing:3px">織寫世界</div><div style="opacity:.65;letter-spacing:4px;font-size:12px;margin:6px 0 14px">WEAVE WORLD</div><div style="display:inline-block;border:1px solid var(--line,#d8c3a5);border-radius:999px;padding:5px 16px;font-size:13px">閱讀版 v6.06 · <span id="lastUpdatedDate"></span> 更新</div></div></section>
+<div style="text-align:center;padding:18px 12px 22px"><div style="font-size:20px;font-weight:700;letter-spacing:3px">織寫世界</div><div style="opacity:.65;letter-spacing:4px;font-size:12px;margin:6px 0 14px">WEAVE WORLD</div><div style="display:inline-block;border:1px solid var(--line,#d8c3a5);border-radius:999px;padding:5px 16px;font-size:13px">閱讀版 v6.07 · <span id="lastUpdatedDate"></span> 更新</div></div></section>
 </div></div>`;
 // Settings index navigation: desktop right rail, mobile compact horizontal rail.
 const settingsIndexLinks=$$('[data-settings-target]');
