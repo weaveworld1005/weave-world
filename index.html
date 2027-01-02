@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="2cb10a0aee0b">
+<meta name="wyw-build" content="fcbe31241cec">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6537,7 +6537,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='2cb10a0aee0b';
+var BUILD_STAMP='fcbe31241cec';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7667,6 +7667,7 @@ function check(){
  }
  tick();
 }
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.hl-picker'))document.querySelectorAll('.hl-menu:not([hidden])').forEach(function(m){m.hidden=true;});},true);
 document.addEventListener('click',function(e){var el=document.getElementById('welcomeEnter');if(el&&e.target!==el&&!el.contains(e.target))el.click();},true);
 setInterval(check,300);check();
 })();
