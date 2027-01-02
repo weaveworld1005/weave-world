@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="e666c77528fa">
+<meta name="wyw-build" content="86075d6ce0a8">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5947,8 +5947,7 @@ function deriveArticleArea(articleId,title,preferOwner){
   var ownerId=function(field){
    return article[field]||(preferOwner&&folder?folder[field]:null)||null;};
   var withFolder=function(area,field,ownerId){
-   if(folder&&folder[field]===ownerId&&folder.name)
-    area.trail=area.trail.concat([{label:String(folder.name).toUpperCase(),area:true}]);
+   // 地址不顯示資料夾名稱（造物主 2027-01-02 定下）
    return area;};
   var characterprofileId=ownerId('characterprofileId');
   if(characterprofileId){
@@ -6538,7 +6537,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='e666c77528fa';
+var BUILD_STAMP='86075d6ce0a8';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
