@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="cf4b2e649d19">
+<meta name="wyw-build" content="b95743f4538a">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5079,7 +5079,7 @@ setInterval(checkRemote,45000);
 function syncSectionHTML(){
  return '<div class="setting-head-v4"><div><h2>GitHub 同步</h2>'
  +'<p class="muted">把資料保存到這個倉庫（data.json），圖片上傳到同倉庫 images 資料夾。</p></div>'
- +'<span class="setting-number-v4">08 / SYNC</span></div>'
+ +'<span class="setting-number-v4">SYNC</span></div>'
  +'<div class="wyw-status" id="wywSyncStatus"></div>'
  +'<div id="wywChoice" hidden><p class="wyw-note">兩邊都有資料，請選擇要用哪一邊。還沒選擇之前，不會覆蓋任何一邊，也不會自動保存。</p>'
  +'<div class="wyw-row"><button type="button" class="primary" id="wywUseLocal">用這台裝置的資料覆蓋倉庫</button></div>'
@@ -6487,7 +6487,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='cf4b2e649d19';
+var BUILD_STAMP='b95743f4538a';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -10054,25 +10054,25 @@ v.innerHTML=header('PREFERENCES / SETTINGS','偏好設定','調整專屬於你�
 <button class="settings-index-link" type="button" data-settings-target="system"><span class="index-symbol">ⓘ</span><span><b>系統資訊</b><small>ABOUT</small></span></button>
 </nav>
 <div class="settings-panels-v4">
-<section class="card setting-section-v4" id="settings-profile"><div class="setting-head-v4"><div><h2>個人資料</h2><p class="muted">管理個人頭像與網站中顯示的名稱。</p></div><span class="setting-number-v4">01 / PROFILE</span></div>
+<section class="card setting-section-v4" id="settings-profile"><div class="setting-head-v4"><div><h2>個人資料</h2><p class="muted">管理個人頭像與網站中顯示的名稱。</p></div><span class="setting-number-v4">PROFILE</span></div>
 <div class="profile-settings-row"><span class="avatar" id="profileImagePreview">織</span><div class="profile-fields"><div class="field profile-image-url-field"><label>圖片網址</label><input id="profileImageUrl" type="url" placeholder="https://example.com/image.jpg" value="${esc(s.profileImageUrl||'')}"><p class="muted">貼上圖片連結，或用「上傳圖片」選圖；留空可使用文字頭像。</p></div><div class="field"><label>顯示名稱</label><input id="displayName" type="text" placeholder="創作者" value="${esc(s.displayName||'')}"><p class="muted">目前顯示名稱：${esc(s.displayName||'創作者')}</p></div></div></div><div class="settings-actions-v4"><button class="primary" id="saveProfileImage">保存個人設定</button></div></section>
-<section class="card setting-section-v4" id="settings-appearance"><div class="setting-head-v4"><div><h2>頁面外觀</h2><p class="muted">集中管理介面主題、色彩與文章閱讀體驗。</p></div><span class="setting-number-v4">02 / APPEARANCE</span></div>
+<section class="card setting-section-v4" id="settings-appearance"><div class="setting-head-v4"><div><h2>頁面外觀</h2><p class="muted">集中管理介面主題、色彩與文章閱讀體驗。</p></div><span class="setting-number-v4">APPEARANCE</span></div>
 <div class="field settings-theme-select-v4"><label>介面主題</label><select id="themeSelect" data-no-unsaved-guard="true"><optgroup label="基本主題"><option value="light">淺色主題</option><option value="dark">深色主題</option></optgroup><optgroup label="獨立主題"><option value="blueRose">藍薔薇</option><option value="starlight">星空</option><option value="redRose">紅玫瑰</option><option value="blackIris">黑花鳶尾</option></optgroup></select></div>
 <p class="settings-subheading-v4">主題色彩</p><div class="settings-grid"><div class="settings-theme-card-v4"><h3>淺色主題</h3>${dialogueField('dialogueLight')}${highlightField('highlightLight')}</div><div class="settings-theme-card-v4"><h3>深色主題</h3>${dialogueField('dialogueDark')}${highlightField('highlightDark')}</div></div>
 
 <div class="settings-actions-v4"><button id="resetTheme">恢復預設</button><button class="primary" id="saveSettings">保存頁面主題</button></div></section>
-<section class="card setting-section-v4" id="settings-fonts"><div class="setting-head-v4"><div><h2>網站字體</h2><p class="muted">匯入多個字體檔，為字體設定辨識名稱，並切換全站介面與閱讀字體。</p></div><span class="setting-number-v4">03 / FONT LIBRARY</span></div>
+<section class="card setting-section-v4" id="settings-fonts"><div class="setting-head-v4"><div><h2>網站字體</h2><p class="muted">匯入多個字體檔，為字體設定辨識名稱，並切換全站介面與閱讀字體。</p></div><span class="setting-number-v4">FONT LIBRARY</span></div>
 <div class="field"><label for="userFontSelect">目前使用字體</label><select id="userFontSelect" data-no-unsaved-guard="true"><option value="">系統預設字體</option>${wywBuiltinFontOptions(s.activeFontId)}${(s.customFonts||[]).map(f=>`<option value='${esc(f.id)}' ${s.activeFontId===f.id?'selected':''}>${esc(f.title||f.fileName)} · ${esc(f.fileName)}</option>`).join('')}</select></div>
 <div class="field"><label for="userFontFiles">匯入字體檔（可多選）</label><input id="userFontFiles" type="file" multiple accept='.woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf'><small class="muted">支援 WOFF2、WOFF、TTF、OTF。字體檔保存在此瀏覽器。</small></div>
 <div class="user-font-list" id="userFontRows">${wywBuiltinFontRows(s.activeFontId)}${(s.customFonts||[]).map(f=>`<div class='user-font-row' data-user-font-row='${esc(f.id)}'><div class='user-font-meta'><label for='userFontTitle-${esc(f.id)}'>自訂標題</label><input id='userFontTitle-${esc(f.id)}' data-user-font-title='${esc(f.id)}' value='${esc(f.title||'')}' maxlength='80' placeholder='例如：閱讀用明體'><small>檔案名稱：${esc(f.fileName)}</small></div><button type='button' class='danger' data-user-font-delete='${esc(f.id)}'>刪除字體</button></div>`).join('')||'<p class="muted">尚未匯入字體。</p>'}</div>
 </section>
-<section class="card setting-section-v4" id="settings-reading"><div class="setting-head-v4"><div><h2>文章閱讀</h2><p class="muted">調整文章呈現時的字體大小與行距，打造舒適的閱讀體驗。</p></div><span class="setting-number-v4">04 / ARTICLE READING</span></div>
+<section class="card setting-section-v4" id="settings-reading"><div class="setting-head-v4"><div><h2>文章閱讀</h2><p class="muted">調整文章呈現時的字體大小與行距，打造舒適的閱讀體驗。</p></div><span class="setting-number-v4">ARTICLE READING</span></div>
 <div class="settings-range-grid-v4"><div class="field"><label>介面文字大小：<strong id="interfaceFontSizeValue">${s.interfaceFontSize||15}px</strong></label><input id="interfaceFontSize" type="range" data-no-unsaved-guard="true" min="12" max="24" step="1" value="${s.interfaceFontSize||15}"></div><div class="field"><label>文章文字大小：<strong id="fontSizeValue">${s.fontSize||15}px</strong></label><input id="fontSize" type="range" data-no-unsaved-guard="true" min="12" max="24" step="1" value="${s.fontSize||15}"></div><div class="field"><label>文章行距：<strong id="lineHeightValue">${s.lineHeight||1.9}</strong></label><input id="lineHeight" type="range" data-no-unsaved-guard="true" min="1.3" max="2.6" step="0.1" value="${s.lineHeight||1.9}"></div></div>
 <div class="settings-actions-v4"><button type="button" id="resetReadingSettings">恢復預設</button><button class="primary" id="saveReadingSettings">保存文字大小設定</button></div></section>
 
-<section class="card setting-section-v4" id="settings-quotes"><div class="setting-head-v4"><div><h2>主頁詩句</h2><p class="muted">管理進入主頁時輪播顯示的文字。</p></div><span class="setting-number-v4">06 / HOME QUOTES</span></div>
+<section class="card setting-section-v4" id="settings-quotes"><div class="setting-head-v4"><div><h2>主頁詩句</h2><p class="muted">管理進入主頁時輪播顯示的文字。</p></div><span class="setting-number-v4">HOME QUOTES</span></div>
 <div id="homeQuoteList">${(s.homeQuotes||[]).map((q,i)=>`<div class="field settings-quote-row-v4" data-home-quote-row="${i}"><label>主頁文案 ${i+1}</label><textarea data-home-quote="${i}" rows="3">${esc(q)}</textarea><button type="button" data-home-quote-delete="${i}" class="danger">刪除此文案</button></div>`).join('')}</div><div class="quote-add-row-v136"><button id="addHomeQuote">＋ 新增文案</button></div><div class="settings-actions-v4"><button id="restoreHomeQuotes">恢復預設</button><button class="primary" id="saveHomeQuotes">保存主頁詩句</button></div></section>
-<section class="card setting-section-v4" id="settings-data"><div class="setting-head-v4"><div><h2>資料管理</h2><p class="muted">備份、還原與管理已刪除的創作資料。</p></div><span class="setting-number-v4">07 / DATA</span></div>
+<section class="card setting-section-v4" id="settings-data"><div class="setting-head-v4"><div><h2>資料管理</h2><p class="muted">備份、還原與管理已刪除的創作資料。</p></div><span class="setting-number-v4">DATA</span></div>
 <div class="data-management-list-v133">
 <div class="data-management-row-v133"><div class="data-management-copy-v134"><strong>JSON 匯出</strong><p>下載目前網站資料備份</p></div><button id="backup">匯出資料</button></div>
 <div class="data-management-row-v133"><div class="data-management-copy-v134"><strong>JSON 匯入</strong><p>從既有備份還原資料</p></div><label class="settings-file-button-v4" for="restore">選擇檔案</label><input id="restore" type="file" accept="*/*" style="display:none"><div id="importSummary" class="muted data-import-summary-v133"></div></div>
