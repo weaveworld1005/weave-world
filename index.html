@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="0aa6904bc47d">
+<meta name="wyw-build" content="552d9b684eba">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6484,7 +6484,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='0aa6904bc47d';
+var BUILD_STAMP='552d9b684eba';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7500,6 +7500,46 @@ function run(){
  if(typeof render==='function')render();
 }
 setTimeout(run,800);
+})();
+</script>
+
+<script id="wyw-welcome-auto">
+(function(){
+'use strict';
+// 開頭打字機進場（造物主 2027-01-02 指定）：開頭文字一個字
+// 一個字出現，打完停一下自動進去；點擊文字照樣馬上進去。
+// 分享文章網址打開的不停開頭，直接進去再由分享層開文章。
+var scheduled=null;
+function check(){
+ var el=document.getElementById('welcomeEnter');
+ if(!el){scheduled=null;return;}
+ if(scheduled===el)return;
+ scheduled=el;
+ var shared=/^#\/article\//.test(String(location.hash||''));
+ if(shared){el.click();return;}
+ var lines=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){
+  var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
+ var total=lines.join('').length;
+ var step=Math.max(25,Math.min(80,Math.floor(2500/Math.max(total,1))));
+ el.textContent='';
+ var li=0,ci=0;
+ function tick(){
+  if(document.getElementById('welcomeEnter')!==el)return;
+  if(li>=lines.length){
+   setTimeout(function(){
+    if(document.getElementById('welcomeEnter')===el)el.click();
+   },1200);
+   return;
+  }
+  if(ci===0&&li>0)el.appendChild(document.createElement('br'));
+  if(ci<lines[li].length){
+   el.appendChild(document.createTextNode(lines[li][ci]));
+   ci++;setTimeout(tick,step);
+  }else{li++;ci=0;setTimeout(tick,step*3);}
+ }
+ tick();
+}
+setInterval(check,300);check();
 })();
 </script>
 
