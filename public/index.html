@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="fef35565c575">
+<meta name="wyw-build" content="19331efa0eca">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5698,7 +5698,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='fef35565c575';
+var BUILD_STAMP='19331efa0eca';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6094,11 +6094,20 @@ function check(){
   },3000);
  }
  if(effect==='none'){afterShown(false);return;}
- if(effect==='fade'){
-  el.style.opacity='0';el.style.transition='opacity 2.4s ease';
-  requestAnimationFrame(function(){el.style.opacity='1';});
-  setTimeout(function(){afterShown(true);},2450);
-  return;
+ if(effect==='ink'){
+  el.style.opacity='0';el.style.filter='blur(14px)';el.style.letterSpacing='.35em';
+  el.style.transition='opacity 2.2s ease,filter 2.2s ease,letter-spacing 2.2s ease';
+  requestAnimationFrame(function(){el.style.opacity='1';el.style.filter='blur(0)';el.style.letterSpacing='normal';});
+  setTimeout(function(){afterShown(true);},2250);return;
+ }
+ if(effect==='float'){
+  var ls=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
+  el.textContent='';var idx=0;
+  ls.forEach(function(line,li2){if(li2>0)el.appendChild(document.createElement('br'));
+   line.split('').forEach(function(ch){var sp=document.createElement('span');sp.textContent=ch;
+    sp.style.cssText='display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease';
+    el.appendChild(sp);(function(sp2,d){setTimeout(function(){sp2.style.opacity='1';sp2.style.transform='translateY(0)';},d);})(sp,idx*90);idx++;});});
+  setTimeout(function(){afterShown(true);},idx*90+750);return;
  }
  var lines=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){
   var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
