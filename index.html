@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="e0933beacf8e">
+<meta name="wyw-build" content="7b3fb6dbcff8">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6537,7 +6537,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='e0933beacf8e';
+var BUILD_STAMP='7b3fb6dbcff8';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7629,11 +7629,11 @@ function check(){
    }else cur.click();
   },3000);
  }
- if(effect==='none'){afterShown(false);return;}
+ if(effect==='none'){el.innerHTML=el.innerHTML.replace(/\n/g,'<br>');afterShown(false);return;}
  if(effect==='wave'){
   var st=document.createElement('style');st.textContent='@keyframes wywWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}';
   document.head.appendChild(st);
-  var ls2=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
+  var ls2=el.innerHTML.split(/<br\s*\/?>|\n/i).map(function(x){var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
   el.textContent='';var idx2=0;
   ls2.forEach(function(line,li3){if(li3>0)el.appendChild(document.createElement('br'));
    line.split('').forEach(function(ch){var sp=document.createElement('span');sp.textContent=ch;
@@ -7642,7 +7642,7 @@ function check(){
   afterShown(false);return;
  }
  if(effect==='float'){
-  var ls=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
+  var ls=el.innerHTML.split(/<br\s*\/?>|\n/i).map(function(x){var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
   el.textContent='';var idx=0;
   ls.forEach(function(line,li2){if(li2>0)el.appendChild(document.createElement('br'));
    line.split('').forEach(function(ch){var sp=document.createElement('span');sp.textContent=ch;
@@ -7650,7 +7650,7 @@ function check(){
     el.appendChild(sp);(function(sp2,d){setTimeout(function(){sp2.style.opacity='1';sp2.style.transform='translateY(0)';},d);})(sp,idx*90);idx++;});});
   setTimeout(function(){afterShown(true);},idx*90+750);return;
  }
- var lines=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){
+ var lines=el.innerHTML.split(/<br\s*\/?>|\n/i).map(function(x){
   var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
  var total=lines.join('').length;
  var step=Math.max(25,Math.min(80,Math.floor(2500/Math.max(total,1))));
