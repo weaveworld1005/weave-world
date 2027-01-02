@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="b08734691b97">
+<meta name="wyw-build" content="ea20741fcb52">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -4703,6 +4703,7 @@ async function buildPublicData(db){
  if(Array.isArray(src.hiddenMenuPages))settings.hiddenMenuPages=src.hiddenMenuPages;
  if(src.welcomeEffect)settings.welcomeEffect=src.welcomeEffect;
  if(src.welcomeEnterMode)settings.welcomeEnterMode=src.welcomeEnterMode;
+ if(src.welcomeEnabled!==undefined)settings.welcomeEnabled=src.welcomeEnabled;
  var out={
   books:pubBooks.concat(pubCp),
   worlds:pubWorlds.concat(pubOrgs),
@@ -6486,7 +6487,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='b08734691b97';
+var BUILD_STAMP='ea20741fcb52';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7519,6 +7520,7 @@ function check(){
  scheduled=el;
  var shared=/^#\/article\//.test(String(location.hash||''));
  if(shared){el.click();return;}
+ try{if(db.settings&&db.settings.welcomeEnabled===false){el.click();return;}}catch(e){}
  var effect='typewriter',mode='wait';
  try{if(db.settings&&db.settings.welcomeEffect)effect=db.settings.welcomeEffect;
      if(db.settings&&db.settings.welcomeEnterMode)mode=db.settings.welcomeEnterMode;}catch(e){}
@@ -7566,22 +7568,36 @@ setInterval(check,300);check();
 var OPTS=[['typewriter','打字機'],['fade','淡入淡出'],['none','無特效']];
 function cur(){try{return (db.settings&&db.settings.welcomeEffect)||'typewriter'}catch(e){return'typewriter'}}
 function curMode(){try{return (db.settings&&db.settings.welcomeEnterMode)||'wait'}catch(e){return'wait'}}
+function curEnabled(){try{return !(db.settings&&db.settings.welcomeEnabled===false)}catch(e){return true}}
 function ensure(){
- var dataBtn=document.querySelector('[data-settings-target="data"]');
+ var dataBtn=document.querySelector('[data-settings-target="quotes"]');
  if(!dataBtn||document.querySelector('[data-settings-target="welcomeeffect"]'))return;
  var btn=document.createElement('button');btn.className='settings-index-link';btn.type='button';
  btn.setAttribute('data-settings-target','welcomeeffect');
- btn.innerHTML='<span class="index-symbol">✦</span><span><b>開頭特效</b><small>WELCOME EFFECT</small></span>';
+ btn.innerHTML='<span class="index-symbol">✦</span><span><b>開頭詩句</b><small>WELCOME QUOTE</small></span>';
  dataBtn.parentNode.insertBefore(btn,dataBtn);
- var panels=document.querySelector('.settings-panels-v4');var dataSec=document.getElementById('settings-data');
+ var panels=document.querySelector('.settings-panels-v4');var dataSec=document.getElementById('settings-quotes');
  if(panels&&dataSec){
   var sec=document.createElement('section');sec.className='card setting-section-v4';sec.id='settings-welcomeeffect';
-  sec.innerHTML='<div class="setting-head-v4"><div><h2>開頭特效</h2><p class="muted">開頭文字出現的方式。等待 4 秒從字完全出來後開始算。</p></div><span class="setting-number-v4">WELCOME EFFECT</span></div>'+
+  sec.innerHTML='<div class="setting-head-v4"><div><h2>開頭詩句</h2><p class="muted">先選擇是否啟用開頭詩句。啟用後再選文字特效與進入方式，等待 4 秒從字完全出來後開始算。</p></div><span class="setting-number-v4">WELCOME QUOTE</span></div>'+
+   '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)"><span>啟用開頭詩句</span><span class="muted" style="margin-left:auto">'+(curEnabled()?'啟用':'不啟用')+'</span><button type="button" data-welcome-enabled="1" aria-pressed="'+curEnabled()+'" style="width:52px;height:28px;border-radius:999px;border:1px solid var(--line);background:'+(curEnabled()?'var(--accent)':'rgba(160,130,90,.25)')+';position:relative;cursor:pointer;flex:none"><span style="position:absolute;top:3px;'+(curEnabled()?'right:3px':'left:3px')+';width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button></div>'+
+   '<div data-welcome-options style="display:'+(curEnabled()?'block':'none')+'"><h3 style="margin:18px 0 4px">文字特效</h3>'+
    OPTS.map(function(o){var on=cur()===o[0];return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)"><span>'+o[1]+'</span><button type="button" data-welcome-effect="'+o[0]+'" style="margin-left:auto;padding:6px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'inherit')+'">'+(on?'使用中':'選用')+'</button></div>'}).join('')+
    '<h3 style="margin:18px 0 4px">進入方式</h3>'+
-   [['click','點擊進入'],['wait','等待 4 秒']].map(function(o){var on=curMode()===o[0];return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)"><span>'+o[1]+'</span><button type="button" data-welcome-mode="'+o[0]+'" style="margin-left:auto;padding:6px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'inherit')+'">'+(on?'使用中':'選用')+'</button></div>'}).join('');
+   [['click','點擊進入'],['wait','等待 4 秒']].map(function(o){var on=curMode()===o[0];return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)"><span>'+o[1]+'</span><button type="button" data-welcome-mode="'+o[0]+'" style="margin-left:auto;padding:6px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'inherit')+'">'+(on?'使用中':'選用')+'</button></div>'}).join('')+'</div>';
   panels.insertBefore(sec,dataSec);
   sec.addEventListener('click',function(e){
+   var eb=e.target.closest('[data-welcome-enabled]');
+   if(eb){
+    if(!db.settings)db.settings={};
+    var on=!curEnabled();db.settings.welcomeEnabled=on;persist();
+    eb.setAttribute('aria-pressed',on);
+    eb.style.background=on?'var(--accent)':'rgba(160,130,90,.25)';
+    var knob=eb.firstChild;knob.style.left=on?'auto':'3px';knob.style.right=on?'3px':'auto';
+    eb.previousSibling.textContent=on?'啟用':'不啟用';
+    var opts=sec.querySelector('[data-welcome-options]');if(opts)opts.style.display=on?'block':'none';
+    return;
+   }
    var mb=e.target.closest('[data-welcome-mode]');
    if(mb){
     if(!db.settings)db.settings={};
