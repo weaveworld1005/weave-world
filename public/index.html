@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="9deb9da91ac8">
+<meta name="wyw-build" content="e2e6bff710c4">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5698,7 +5698,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='9deb9da91ac8';
+var BUILD_STAMP='e2e6bff710c4';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6094,18 +6094,6 @@ function check(){
   },3000);
  }
  if(effect==='none'){afterShown(false);return;}
- if(effect==='quill'){
-  var full=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){var d=document.createElement('div');d.innerHTML=x;return d.textContent;});
-  var total=full.join('').length,shown=0;el.textContent='';
-  var pen=document.createElement('span');pen.textContent='\u270e';pen.style.cssText='display:inline-block;margin-left:2px;transform:rotate(-18deg)';
-  function draw(){var remain=shown,out=[];
-   full.forEach(function(line){var take=Math.max(0,Math.min(line.length,remain));out.push(line.slice(0,take));remain-=take;});
-   el.innerHTML=out.join('<br>');el.appendChild(pen);}
-  draw();
-  var iv=setInterval(function(){shown++;draw();
-   if(shown>=total){clearInterval(iv);setTimeout(function(){pen.remove();afterShown(false);},350);}},110);
-  return;
- }
  if(effect==='wave'){
   var st=document.createElement('style');st.textContent='@keyframes wywWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}';
   document.head.appendChild(st);
