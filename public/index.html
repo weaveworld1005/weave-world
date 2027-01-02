@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="8319fd40923d">
+<meta name="wyw-build" content="c10e49e7349a">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5698,7 +5698,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='8319fd40923d';
+var BUILD_STAMP='c10e49e7349a';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -6088,16 +6088,16 @@ function check(){
   setTimeout(function(){
    var cur=document.getElementById('welcomeEnter');if(!cur)return;
    if(fadeOut){
-    cur.style.transition='opacity .8s ease';cur.style.opacity='0';
-    setTimeout(function(){var c=document.getElementById('welcomeEnter');if(c)c.click();},850);
+    cur.style.transition='opacity 1.6s ease';cur.style.opacity='0';
+    setTimeout(function(){var c=document.getElementById('welcomeEnter');if(c)c.click();},1650);
    }else cur.click();
   },4000);
  }
  if(effect==='none'){afterShown(false);return;}
  if(effect==='fade'){
-  el.style.opacity='0';el.style.transition='opacity 1.2s ease';
+  el.style.opacity='0';el.style.transition='opacity 2.4s ease';
   requestAnimationFrame(function(){el.style.opacity='1';});
-  setTimeout(function(){afterShown(true);},1250);
+  setTimeout(function(){afterShown(true);},2450);
   return;
  }
  var lines=el.innerHTML.split(/<br\s*\/?>/i).map(function(x){
