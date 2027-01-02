@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="7534c9027482">
+<meta name="wyw-build" content="edf5d3d6e77c">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -5619,7 +5619,7 @@ html body .article-privacy-group input{flex:1 1 auto;min-width:0;width:auto;box-
  color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap}
 #crumb .wyw-crumb-link:hover,#crumb .wyw-crumb-link:active{color:var(--accent)}
 #crumb .wyw-crumb-list{flex:0 0 auto}
-#crumb .wyw-crumb-area{flex:0 1 auto;max-width:34%}
+#crumb .wyw-crumb-area{flex:0 0 auto;max-width:none}
 #crumb .wyw-crumb-current{flex:1 1 auto}
 </style>
 <script id="wyw-toc-reserve">
@@ -6262,8 +6262,21 @@ function enhance(){
   crumb.appendChild(btn);
  });
  rendering=false;
+ window.__wywCrumbState={segments:segments,area:area,isArticle:isArticle};
 }
 function start(){
+ var crumbEl=document.getElementById('crumb');
+ if(crumbEl&&!crumbEl.dataset.wywDelegate){
+  crumbEl.dataset.wywDelegate='1';
+  crumbEl.addEventListener('click',function(e){
+   var btn=e.target.closest?e.target.closest('.wyw-crumb-link'):null;
+   if(!btn)return;
+   var st=window.__wywCrumbState;
+   if(!st)return;
+   e.preventDefault();e.stopPropagation();
+   navigate(Number(btn.dataset.wywCrumbIndex),st.segments,st.area,st.isArticle);
+  },true);
+ }
  enhance();
  var crumb=document.getElementById('crumb');
  if(crumb&&window.MutationObserver){
@@ -6516,7 +6529,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='7534c9027482';
+var BUILD_STAMP='edf5d3d6e77c';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
