@@ -1,6 +1,6 @@
 # WEAVE WORLD 正式版
 
-這是 WEAVE WORLD 正式版網站，給朋友私用。網站、資料與圖片都在同一個倉庫。
+這是 WEAVE WORLD 正式版網站，開放版本，歡迎複製到自己的帳號使用。網站、資料與圖片都在同一個倉庫。
 
 - 網站網址：https://weaveworld1005.github.io/weave-world/
 
