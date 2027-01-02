@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="b95743f4538a">
+<meta name="wyw-build" content="ff2de4ffad6e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6487,7 +6487,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='b95743f4538a';
+var BUILD_STAMP='ff2de4ffad6e';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7588,12 +7588,15 @@ function ensure(){
   panels.insertBefore(sec,dataSec);
   // 主頁詩句併入開頭詩句（造物主 2027-01-02 指定）：詩句內容
   // 編輯區搬進開頭詩句下方，原主頁詩句目錄與區域拿掉。
+  var qWrap=document.createElement('div');qWrap.setAttribute('data-welcome-content','1');
+  qWrap.style.display=curEnabled()?'block':'none';
   var qHead=document.createElement('h3');qHead.style.margin='18px 0 4px';qHead.textContent='詩句內容';
-  sec.appendChild(qHead);
+  qWrap.appendChild(qHead);
   Array.prototype.slice.call(dataSec.children).forEach(function(n){
    if(n.classList&&n.classList.contains('setting-head-v4'))return;
-   sec.appendChild(n);
+   qWrap.appendChild(n);
   });
+  sec.appendChild(qWrap);
   dataSec.remove();
   var qBtn=document.querySelector('[data-settings-target="quotes"]');if(qBtn)qBtn.remove();
   sec.addEventListener('click',function(e){
@@ -7606,6 +7609,7 @@ function ensure(){
     var knob=eb.firstChild;knob.style.left=on?'auto':'3px';knob.style.right=on?'3px':'auto';
     eb.previousSibling.textContent=on?'啟用':'不啟用';
     var opts=sec.querySelector('[data-welcome-options]');if(opts)opts.style.display=on?'block':'none';
+    var qc=sec.querySelector('[data-welcome-content]');if(qc)qc.style.display=on?'block':'none';
     return;
    }
    var mb=e.target.closest('[data-welcome-mode]');
