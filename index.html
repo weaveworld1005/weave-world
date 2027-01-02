@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="edf5d3d6e77c">
+<meta name="wyw-build" content="e666c77528fa">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6147,12 +6147,21 @@ function enhance(){
  var segments=parseCrumb(raw);
  if(segments.length<2)return;
  var isArticle=segments[0]==='ARTICLE';
- var articleId=isArticle?currentArticleId():null;
+ var articleId=currentArticleId();
+ if(!isArticle&&articleId&&
+    (segments[0]==='DATABASE'||segments[0]==='WORKSPACE')){
+  // 已拆好的完整層被再次解析時，分類／資料夾／標題會併成一段，
+  // 分類名稱就點不了；文章頁一律照文章所屬位置重建完整層。
+  var lastSeg=segments[segments.length-1]||'';
+  var titleGuess=lastSeg.split(' / ').pop();
+  isArticle=true;segments=['ARTICLE',titleGuess];
+ }else if(!isArticle)articleId=null;
  // 自己拆好的完整層路徑會再觸發 MutationObserver：認得已渲染文字就停，
  // 不要把「…／區域／標題」誤認成新頁面或新標題重複拆（文章路徑第一段
  // 已不是 ARTICLE，靠 wywCrumbIsArticle 標記分辨）。
  if(crumb.querySelector('.wyw-crumb-link')&&
     crumb.dataset.wywCrumbRendered===raw&&
+    (!isArticle||crumb.querySelectorAll('.wyw-crumb-link').length>=4)&&
     (crumb.dataset.wywCrumbArticleId||'')===(articleId||'')){
   // 主程式載入前先拆的預設路徑還沒記區域；主程式渲染同一路徑時補記，
   // 之後從這裡開文章才顯示正確區域（重新整理直達文章則不誤記迎賓頁）。
@@ -6529,7 +6538,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='edf5d3d6e77c';
+var BUILD_STAMP='e666c77528fa';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
