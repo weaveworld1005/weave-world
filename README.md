@@ -2,7 +2,20 @@
 
 這是 WEAVE WORLD 正式版網站，開放版本，歡迎複製到自己的帳號使用。網站、資料與圖片都在同一個倉庫。
 
-- 網站網址：https://weaveworld1005.github.io/weave-world/
+- 正式版網址：https://weaveworld1005.github.io/weave-world/
+- 公開版網址：https://weaveworld1005.github.io/weave-world/public/
+
+把正式版搬到自己的 GitHub 倉庫後，網址裡的 `weaveworld1005` 要換成自己的 GitHub 帳號名稱，才能打開自己的網站。
+
+例如自己的帳號名稱是 `abc123`，正式版網址就是：
+https://abc123.github.io/weave-world/
+
+自己的公開版網址就是：
+https://abc123.github.io/weave-world/public/
+
+如果倉庫名稱也改了，網址後面的 `weave-world` 也要換成自己的倉庫名稱。
+
+公開版只能閱讀、不能編輯。編輯保存並完成同步後，公開內容會顯示在公開版；不公開的文章不會出現，上鎖的文章需要輸入正確密碼才能閱讀。也可以在菜單排版裡，設定哪些頁面要對公開版隱藏。
 
 ## 使用方式
 
