@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="3939a6948f12">
+<meta name="wyw-build" content="52852f161aa6">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -4536,7 +4536,7 @@ function saveNow(){
    state.dataSha=res.json&&res.json.content&&res.json.content.sha;
    writeBaseline(state.dataSha,text);
    setStatus('資料已保存，保存中…');
-   return Promise.resolve({ok:true}).then(function(v){
+   return syncViewer(text).then(function(v){
     state.saving=false;state.viewerFailed=!v.ok;state.remoteChanged=false;state.remoteSha=null;
     var now=new Date().toLocaleTimeString('zh-TW');
     if(v.ok){setStatus(state.saveSuccessMsg?state.saveSuccessMsg+'（'+now+'）':'資料已保存，已保存到倉庫（'+now+'）。');state.saveSuccessMsg='';}
@@ -6537,7 +6537,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='3939a6948f12';
+var BUILD_STAMP='52852f161aa6';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7190,6 +7190,49 @@ function renderEdit(v){
   persist();closeEdit();};
 }
 window.renderTodos=function(v){editId=null;renderList(v);};
+})();
+</script>
+
+<script>
+(function(){
+var PAGES=[['observatory','源初觀測'],['books','藏書篇章'],['roles','角色織譜'],['cpbooks','命運交織'],['organizations','百業織錄'],['worlds','世界織卷'],['inspiration','零碎殘篇'],['quotes','名句收藏'],['stats','創作軌跡'],['handbook','織寫手冊'],['todos','待辦事項'],['gallery','圖片圖庫'],['palette','調色工坊']];
+function hidden(){try{var h=db.settings&&db.settings.hiddenMenuPages;return Array.isArray(h)?h:['todos','gallery','palette']}catch(e){return['todos','gallery','palette']}}
+function ensure(){
+ var nav=document.querySelector('.settings-index-v4,nav');var dataBtn=document.querySelector('[data-settings-target="data"]');
+ if(!dataBtn||document.querySelector('[data-settings-target="menulayout"]'))return;
+ var btn=document.createElement('button');btn.className='settings-index-link';btn.type='button';
+ btn.setAttribute('data-settings-target','menulayout');
+ btn.innerHTML='<span class="index-symbol">☰</span><span><b>菜單排版</b><small>MENU LAYOUT</small></span>';
+ dataBtn.parentNode.insertBefore(btn,dataBtn);
+ var panels=document.querySelector('.settings-panels-v4');var dataSec=document.getElementById('settings-data');
+ if(panels&&dataSec){
+  var sec=document.createElement('section');sec.className='card setting-section-v4';sec.id='settings-menulayout';
+  sec.innerHTML='<div class="setting-head-v4"><div><h2>菜單排版</h2><p class="muted">開關打開是公開，關閉是對公開版隱藏。保存同步後公開版照此顯示。</p></div><span class="setting-number-v4">MENU LAYOUT</span></div>'+
+   PAGES.map(function(pg){var on=hidden().indexOf(pg[0])<0;return '<div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)"><span>'+pg[1]+'</span><span class="muted" style="margin-left:auto">'+(on?'公開':'對公開版隱藏')+'</span><button type="button" data-menu-hide="'+pg[0]+'" aria-pressed="'+on+'" style="width:52px;height:28px;border-radius:999px;border:1px solid var(--line);background:'+(on?'var(--accent)':'rgba(160,130,90,.25)')+';position:relative;cursor:pointer;flex:none"><span style="position:absolute;top:3px;'+(on?'right:3px':'left:3px')+';width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button></div>'}).join('');
+  panels.insertBefore(sec,dataSec);
+  sec.addEventListener('click',function(e){
+   var cb=e.target.closest('[data-menu-hide]');if(!cb)return;
+   if(!db.settings)db.settings={};
+   var list=hidden().slice();var i=list.indexOf(cb.getAttribute('data-menu-hide'));
+   if(i>=0)list.splice(i,1);else list.push(cb.getAttribute('data-menu-hide'));
+   db.settings.hiddenMenuPages=list;persist();
+   var on=list.indexOf(cb.getAttribute('data-menu-hide'))<0;
+   cb.setAttribute('aria-pressed',on);cb.style.background=on?'var(--accent)':'rgba(160,130,90,.25)';
+   var knob=cb.firstChild;knob.style.left=on?'auto':'3px';knob.style.right=on?'3px':'auto';
+   cb.previousSibling.textContent=on?'公開':'對公開版隱藏';
+  });
+ }
+}
+function syncActive(){
+ var sec=document.getElementById('settings-menulayout');var btn=document.querySelector('[data-settings-target="menulayout"]');
+ if(!sec||!btn)return;
+ var r=sec.getBoundingClientRect();var on=r.top<innerHeight*0.6&&r.bottom>120;
+ document.querySelectorAll('.settings-index-link').forEach(function(b){if(b!==btn&&on)b.classList.remove('active')});
+ btn.classList.toggle('active',on);
+}
+setInterval(syncActive,300);
+new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true});
+ensure();
 })();
 </script>
 
