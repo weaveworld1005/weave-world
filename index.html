@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="welcome-mode"}>
 <head>
-<meta name="wyw-build" content="e5e212271226">
+<meta name="wyw-build" content="67bdde91d6f9">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1E8D6">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -6537,7 +6537,7 @@ window.__wywRestoreRoute={restore:restore,normalizedState:normalizedState,
 // 就會卡在舊版、非關閉分頁不可——改為有上限、間隔重試的記錄：同一版
 // 最多試 6 次、每次至少隔 5 秒（等 CDN 傳播），超過 60 秒沒試過就重置，
 // 之後手動 F5 還能再試，不會無限重載也不會永久卡住。
-var BUILD_STAMP='e5e212271226';
+var BUILD_STAMP='67bdde91d6f9';
 var RELOAD_KEY='wyw_build_reloaded_for';
 function stripBuildParam(){
  try{
@@ -7196,7 +7196,7 @@ window.renderTodos=function(v){editId=null;renderList(v);};
 <script>
 (function(){
 var PAGES=[['observatory','源初觀測'],['books','藏書篇章'],['roles','角色織譜'],['cpbooks','命運交織'],['organizations','百業織錄'],['worlds','世界織卷'],['inspiration','零碎殘篇'],['quotes','名句收藏'],['stats','創作軌跡'],['handbook','織寫手冊'],['todos','待辦事項'],['gallery','圖片圖庫'],['palette','調色工坊']];
-function hidden(){try{var h=db.settings&&db.settings.hiddenMenuPages;return Array.isArray(h)?h:['todos','gallery','palette']}catch(e){return['todos','gallery','palette']}}
+function hidden(){try{var h=db.settings&&db.settings.hiddenMenuPages;return Array.isArray(h)?h:['inspiration','quotes','stats','handbook','todos','gallery','palette']}catch(e){return['inspiration','quotes','stats','handbook','todos','gallery','palette']}}
 function ensure(){
  var nav=document.querySelector('.settings-index-v4,nav');var dataBtn=document.querySelector('[data-settings-target="data"]');
  if(!dataBtn||document.querySelector('[data-settings-target="menulayout"]'))return;
@@ -10212,7 +10212,7 @@ v.innerHTML=header('PREFERENCES / SETTINGS','偏好設定','調整專屬於你�
 
 </div></section>
 <section class="card setting-section-v4" id="settings-system">
-<div style="text-align:center;padding:18px 12px 22px"><div style="font-size:20px;font-weight:700;letter-spacing:3px">織寫世界</div><div style="opacity:.65;letter-spacing:4px;font-size:12px;margin:6px 0 14px">WEAVE WORLD</div><div style="display:inline-block;border:1px solid var(--line,#d8c3a5);border-radius:999px;padding:5px 16px;font-size:13px">正式版 v1.37 · <span id="lastUpdatedDate"></span> 更新</div></div></section>
+<div style="text-align:center;padding:18px 12px 22px"><div style="font-size:20px;font-weight:700;letter-spacing:3px">織寫世界</div><div style="opacity:.65;letter-spacing:4px;font-size:12px;margin:6px 0 14px">WEAVE WORLD</div><div style="display:inline-block;border:1px solid var(--line,#d8c3a5);border-radius:999px;padding:5px 16px;font-size:13px">正式版 v1.38 · <span id="lastUpdatedDate"></span> 更新</div></div></section>
 </div></div>`;
 // Settings index navigation: desktop right rail, mobile compact horizontal rail.
 const settingsIndexLinks=$$('[data-settings-target]');
